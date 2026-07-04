@@ -90,6 +90,7 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 | Item | Status |
 | --- | --- |
 | One-page project summary | Needed |
+| Exchange application draft | Drafted |
 | Whitepaper | Draft needed |
 | Tokenomics spreadsheet | Needed |
 | Legal memo summary | Needed |

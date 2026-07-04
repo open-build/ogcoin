@@ -115,6 +115,7 @@ Major exchange applications should wait until the legal package, whitepaper, tok
 ```text
 devdocs/EXCHANGE_READINESS_PLAN.md
 devdocs/EXCHANGE_DATA_ROOM_INDEX.md
+devdocs/EXCHANGE_APPLICATION_DRAFT.md
 devdocs/LEGAL_REVIEW_BRIEF.md
 devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md
 devdocs/OGC_WHITEPAPER_DRAFT.md

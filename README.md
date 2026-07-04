@@ -108,6 +108,25 @@ python3 tools/create_impact_payment_xdr.py \
 
 The helper creates an unsigned Stellar transaction with `95%` to the recipient and `5%` to the Open Source Impact Treasury. Direct peer-to-peer transfers are unaffected. It also writes a public-safe reconciliation manifest beside the XDR.
 
+### Exchange Readiness
+
+Major exchange applications should wait until the legal package, whitepaper, tokenomics, custody policy, liquidity plan, and traction metrics are mature. Start with:
+
+```text
+devdocs/EXCHANGE_READINESS_PLAN.md
+devdocs/EXCHANGE_DATA_ROOM_INDEX.md
+devdocs/LEGAL_REVIEW_BRIEF.md
+devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md
+devdocs/OGC_WHITEPAPER_DRAFT.md
+devdocs/EXCHANGE_TRACTION_SPRINT.md
+devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md
+devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv
+devdocs/EXCHANGE_READINESS_STATUS.json
+tools/trustline_campaign_status.py
+```
+
+The current posture is `pre_application`: prepare the data room and run the 90-day traction sprint before submitting Coinbase, Kraken, or similar applications.
+
 The public static checkout at `checkout.html` provides the same policy checks in the browser. It supports direct Freighter authorization on Stellar Mainnet and unsigned XDR export for other signing tools. The page never asks for or stores secret keys.
 See `devdocs/IMPACT_CHECKOUT_RUNBOOK.md` for the architecture, operator workflow, supported link parameters, and safeguards.
 

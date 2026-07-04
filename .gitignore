@@ -13,6 +13,7 @@
 **/private_*
 .ogcoin-secrets/
 .ogcoin-xdr/
+.ogcoin-campaigns/
 
 # Python
 __pycache__/
@@ -125,6 +126,8 @@ airdrop_recipients.txt
 airdrop_submissions.jsonl
 processed_submissions.txt
 funding_candidate_projects.csv
+trustline_campaign_*.csv
+!devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv
 airdrop_config.json
 *_backup.txt
 *_pre_*.txt

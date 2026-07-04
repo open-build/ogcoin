@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1",
+  "updated_at": "2026-07-04T00:00:00Z",
+  "status": "pre_application",
+  "major_exchange_application_ready": false,
+  "targets": {
+    "trustlines_authorized": 100,
+    "funded_holders": 25,
+    "public_grant_or_sponsorship_records": 5,
+    "impact_checkout_transactions": 5,
+    "monthly_impact_reports": 3,
+    "legal_review_complete": true,
+    "whitepaper_review_complete": true,
+    "market_quality_plan_complete": true
+  },
+  "current_snapshot": {
+    "trustlines_authorized": 5,
+    "funded_holders": 3,
+    "public_grant_or_sponsorship_records": 0,
+    "impact_checkout_transactions": 0,
+    "monthly_impact_reports": 0,
+    "legal_review_complete": false,
+    "whitepaper_review_complete": false,
+    "market_quality_plan_complete": false
+  },
+  "critical_blockers": [
+    "Qualified legal review is not complete.",
+    "Exchange whitepaper is a draft only.",
+    "Trustline adoption is too low for major exchange applications.",
+    "Market quality is too thin for major exchange applications.",
+    "No meaningful trading volume is present.",
+    "No exchange-authorized Open.Build listing contact or board resolution is recorded."
+  ],
+  "official_reference_links": [
+    "https://www.coinbase.com/exchange/asset-listings",
+    "https://www.coinbase.com/listings",
+    "https://www.kraken.com/get-listed",
+    "https://support.kraken.com/articles/360001388206-new-asset-listing-requests",
+    "https://support.kraken.com/articles/kraken-asset-listing-whitepapers"
+  ],
+  "internal_documents": [
+    "devdocs/EXCHANGE_READINESS_PLAN.md",
+    "devdocs/EXCHANGE_DATA_ROOM_INDEX.md",
+    "devdocs/LEGAL_REVIEW_BRIEF.md",
+    "devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md",
+    "devdocs/OGC_WHITEPAPER_DRAFT.md",
+    "devdocs/EXCHANGE_TRACTION_SPRINT.md",
+    "devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md",
+    "devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv",
+    "tools/trustline_campaign_status.py"
+  ]
+}

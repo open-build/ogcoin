@@ -1,6 +1,6 @@
 # OGCoin Operations Backlog
 
-Last updated: 2026-06-27
+Last updated: 2026-07-04
 
 This is the working list for getting OGCoin from "asset exists" to "credible, distributable, and responsibly tradable." Keep transaction signing, treasury movement, payroll decisions, and liquidity commitments behind explicit human approval.
 
@@ -24,6 +24,7 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 - OGC/XLM order book: one policy-limited ask for `1 OGC` at `1 XLM`; no bids at last check.
 - Liquidity pools: none at last check.
 - Trustlines: 5 authorized accounts; adoption remains low and should grow slowly and transparently.
+- Exchange readiness: initial plan, data-room checklist, legal brief, whitepaper draft, status snapshot, and 90-day traction sprint are in `devdocs/EXCHANGE_READINESS_PLAN.md`, `devdocs/EXCHANGE_DATA_ROOM_INDEX.md`, `devdocs/LEGAL_REVIEW_BRIEF.md`, `devdocs/OGC_WHITEPAPER_DRAFT.md`, `devdocs/EXCHANGE_READINESS_STATUS.json`, and `devdocs/EXCHANGE_TRACTION_SPRINT.md`. Trustline campaign tracking uses `devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md` and `tools/trustline_campaign_status.py`.
 - Scheduled follow-up: active daily thread monitor for metadata, issuer state, liquidity, trustlines, and StellarExpert rating.
 
 ## Immediate Actions
@@ -51,8 +52,11 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 | Done | P0 | Back up and activate impact treasury multisig | Project lead + signer | Transaction `e89ac511c4a0ad764d8e2703b372f556c204a873c35f29f9969f9d1e84f4c493`, ledger `63223971`; treasury is now 2-of-3. Keep current pilot caps until a separate policy update approves higher exposure. |
 | Done | P1 | Publish static impact checkout alongside ForgeWeb output | Codex | `checkout.html` displays the gross, recipient, contribution, treasury, reference, and refund terms; validates mainnet accounts and caps; and supports Freighter or unsigned-XDR authorization without a server. |
 | Next | P1 | Add reviewed impact receipt import | Codex | Import signed transaction hashes and manifests into a public-safe reconciliation report without payer secrets or private customer data. |
+| Next | P0 | Complete exchange-readiness data room | Project lead + Codex + counsel | Fill organization, legal, tokenomics, custody, market, and application materials before any Coinbase/Kraken submission. Start with `devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md`. |
+| Next | P0 | Prepare counsel-reviewable whitepaper | Project lead + counsel | Convert `devdocs/OGC_WHITEPAPER_DRAFT.md` into a reviewed public whitepaper; include tokenomics, risk factors, nonprofit details, and jurisdictional limitations. |
+| Next | P1 | Run 90-day exchange traction sprint | Project lead + Codex | Grow opt-in trustlines, funded holders, impact checkout use, grants, and public impact reports without making price or listing promises. |
 | Done | P1 | Designate treasury, grant, and liquidity wallets | Project lead + Codex | All three public roles are published; treasury, grant, and liquidity wallets are active with bounded OGC trustlines. |
-| Next | P1 | Grow opt-in trustlines to 10-25 testers | Project lead + Codex | Share `trustline.html`, collect public Stellar addresses only, then validate with the local console. |
+| Next | P1 | Grow opt-in trustlines to 10-25 testers | Project lead + Codex | Share `trustline.html`, collect public Stellar addresses only in the private `.ogcoin-campaigns/` tracker, then validate with `tools/trustline_campaign_status.py`. |
 | Next | P2 | Build recipient import workflow into console | Codex | Read Google Sheets CSV and produce validated local CSV for dry-run distribution. |
 | Done | P2 | Add first wallet designation record | Codex + project lead | Treasury, grant, and liquidity designations and activation records are published in `data/transparency-log.json`. |
 

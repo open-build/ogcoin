@@ -122,11 +122,29 @@ devdocs/OGC_WHITEPAPER_DRAFT.md
 devdocs/EXCHANGE_TRACTION_SPRINT.md
 devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md
 devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv
+devdocs/TRUSTLINE_OUTREACH_MESSAGES.md
+devdocs/PAYROLL_PILOT_READINESS.md
+devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv
 devdocs/EXCHANGE_READINESS_STATUS.json
 tools/trustline_campaign_status.py
+tools/payroll_pilot_check.py
 ```
 
 The current posture is `pre_application`: prepare the data room and run the 90-day traction sprint before submitting Coinbase, Kraken, or similar applications.
+
+### Payroll Pilot Readiness
+
+Do not use OGC as base salary or required wages until counsel and payroll review are complete. The lowest-risk starting point is an optional supplemental OGC award where ordinary fiat compensation remains unchanged.
+
+Prepare a private local tracker:
+
+```bash
+mkdir -p .ogcoin-payroll
+cp devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv .ogcoin-payroll/payroll_pilot_2026-07.csv
+python3 tools/payroll_pilot_check.py .ogcoin-payroll/payroll_pilot_2026-07.csv
+```
+
+See `devdocs/PAYROLL_PILOT_READINESS.md`. The checker masks addresses by default and never signs, submits, creates XDR, or reads secret keys.
 
 The public static checkout at `checkout.html` provides the same policy checks in the browser. It supports direct Freighter authorization on Stellar Mainnet and unsigned XDR export for other signing tools. The page never asks for or stores secret keys.
 See `devdocs/IMPACT_CHECKOUT_RUNBOOK.md` for the architecture, operator workflow, supported link parameters, and safeguards.

@@ -14,6 +14,7 @@
 .ogcoin-secrets/
 .ogcoin-xdr/
 .ogcoin-campaigns/
+.ogcoin-payroll/
 
 # Python
 __pycache__/
@@ -128,6 +129,8 @@ processed_submissions.txt
 funding_candidate_projects.csv
 trustline_campaign_*.csv
 !devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv
+payroll_pilot_*.csv
+!devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv
 airdrop_config.json
 *_backup.txt
 *_pre_*.txt

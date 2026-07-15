@@ -1,6 +1,6 @@
 # OGCoin Exchange Data Room Index
 
-Last updated: 2026-07-04
+Last updated: 2026-07-06
 
 This is the working checklist for a future exchange, market-maker, wallet, legal, or institutional review package. Keep secrets, seed phrases, private payroll data, and private donor/customer data out of this data room.
 
@@ -58,7 +58,7 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 | Token classification memo | Needed | Securities, commodities, payments, charitable fundraising, utility, and jurisdictional analysis. |
 | Legal review brief | Drafted | `devdocs/LEGAL_REVIEW_BRIEF.md` is ready for counsel intake. |
 | Nonprofit fundraising review | Needed | Confirm whether OGC donations, sponsorships, and impact contributions have charitable-solicitation implications. |
-| Payroll/tax memo | Needed | Required before employee compensation use. |
+| Payroll/tax memo | Needed | Required before employee compensation use. Readiness workflow drafted in `devdocs/PAYROLL_PILOT_READINESS.md`. |
 | Sanctions/AML policy | Needed | Required before scaled distributions or exchange outreach. |
 | Consumer risk disclosures | Partial | Public trust page exists; counsel should review. |
 | MiCA/EEA whitepaper applicability | Needed | Required if pursuing EEA trading or venues requiring MiCA materials. |
@@ -109,6 +109,8 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 | Trustline campaign process | Drafted | `devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md` defines the first 25-tester campaign. |
 | Private trustline tracker template | Drafted | `devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv`; copy into `.ogcoin-campaigns/` before use. |
 | Trustline tracker checker | Drafted | `tools/trustline_campaign_status.py` checks private CSV rows without writing data. |
+| Trustline outreach copy | Drafted | `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md` includes public-safe messages for known contributors, employees/contractors, maintainers, and follow-ups. |
+| Payroll pilot readiness workflow | Drafted | `devdocs/PAYROLL_PILOT_READINESS.md`, `devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv`, and `tools/payroll_pilot_check.py` support review-only recipient readiness checks. |
 
 ## Do Not Submit Yet
 

@@ -1,6 +1,6 @@
 # OGCoin Legal Review Brief
 
-Last updated: 2026-07-04
+Last updated: 2026-07-06
 
 Purpose: give qualified counsel a concise starting point for reviewing OGCoin before exchange applications, scaled grants, liquidity expansion, payroll use, or public fundraising campaigns.
 
@@ -32,6 +32,7 @@ Current stated purpose:
 7. Is a MiCA-style whitepaper required or advisable for EEA access or Kraken EEA listing?
 8. Can issuer authority remain active under a public governance policy, or should supply authority be locked or further constrained before major listings?
 9. What board approvals or policies should exist before applying to Coinbase, Kraken, or any centralized exchange?
+10. Can Open.Build run a small optional supplemental OGC award pilot for overseas employees or contractors while preserving ordinary fiat payroll or invoice payments?
 
 ## Current Public Controls
 
@@ -58,6 +59,8 @@ Current stated purpose:
 - `devdocs/OGC_WHITEPAPER_DRAFT.md`
 - `devdocs/EXCHANGE_TRACTION_SPRINT.md`
 - `devdocs/EXCHANGE_READINESS_STATUS.json`
+- `devdocs/PAYROLL_PILOT_READINESS.md`
+- `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md`
 - `governance.html`
 - `trust.html`
 - `impact-policy.html`
@@ -84,4 +87,4 @@ Request a written memo or issue-spotting note covering:
 - what disclosures should be added to the whitepaper and public site;
 - what jurisdictions should be restricted;
 - what nonprofit accounting, charitable-solicitation, and tax controls are needed.
-
+- whether the payroll pilot readiness workflow is sufficient for a first optional supplemental OGC award, and what must change before any employee or contractor payment.

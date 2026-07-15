@@ -1,6 +1,6 @@
 # OGCoin Operations Backlog
 
-Last updated: 2026-07-04
+Last updated: 2026-07-06
 
 This is the working list for getting OGCoin from "asset exists" to "credible, distributable, and responsibly tradable." Keep transaction signing, treasury movement, payroll decisions, and liquidity commitments behind explicit human approval.
 
@@ -25,6 +25,8 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 - Liquidity pools: none at last check.
 - Trustlines: 5 authorized accounts; adoption remains low and should grow slowly and transparently.
 - Exchange readiness: initial plan, data-room checklist, legal brief, whitepaper draft, status snapshot, and 90-day traction sprint are in `devdocs/EXCHANGE_READINESS_PLAN.md`, `devdocs/EXCHANGE_DATA_ROOM_INDEX.md`, `devdocs/LEGAL_REVIEW_BRIEF.md`, `devdocs/OGC_WHITEPAPER_DRAFT.md`, `devdocs/EXCHANGE_READINESS_STATUS.json`, and `devdocs/EXCHANGE_TRACTION_SPRINT.md`. Trustline campaign tracking uses `devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md` and `tools/trustline_campaign_status.py`.
+- Payroll pilot readiness: optional supplemental OGC award workflow is documented in `devdocs/PAYROLL_PILOT_READINESS.md`, with private recipient template `devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv` and local checker `tools/payroll_pilot_check.py`.
+- Trustline outreach: public-safe message copy for known contributors, employees/contractors, maintainers, and follow-ups is in `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md`.
 - Scheduled follow-up: active daily thread monitor for metadata, issuer state, liquidity, trustlines, and StellarExpert rating.
 
 ## Immediate Actions
@@ -55,7 +57,10 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 | Next | P0 | Complete exchange-readiness data room | Project lead + Codex + counsel | Fill organization, legal, tokenomics, custody, market, and application materials before any Coinbase/Kraken submission. Start with `devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md`. |
 | Next | P0 | Prepare counsel-reviewable whitepaper | Project lead + counsel | Convert `devdocs/OGC_WHITEPAPER_DRAFT.md` into a reviewed public whitepaper; include tokenomics, risk factors, nonprofit details, and jurisdictional limitations. |
 | Next | P1 | Run 90-day exchange traction sprint | Project lead + Codex | Grow opt-in trustlines, funded holders, impact checkout use, grants, and public impact reports without making price or listing promises. |
+| Done | P1 | Add payroll pilot readiness workflow | Codex | `devdocs/PAYROLL_PILOT_READINESS.md`, `devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv`, and `tools/payroll_pilot_check.py` support optional supplemental OGC awards without creating payments. |
+| Next | P0 | Run payroll pilot intake for 1-3 reviewed recipients | Project lead + counsel + payroll advisor | Use `.ogcoin-payroll/payroll_pilot_2026-07.csv`; keep ordinary fiat compensation unchanged; require written consent, tax/local-law/sanctions review, OGC trustline, and USD valuation before any payment. |
 | Done | P1 | Designate treasury, grant, and liquidity wallets | Project lead + Codex | All three public roles are published; treasury, grant, and liquidity wallets are active with bounded OGC trustlines. |
+| Done | P1 | Add trustline outreach message kit | Codex | `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md` gives conservative copy for known contributors, overseas workers, maintainers, and follow-ups. |
 | Next | P1 | Grow opt-in trustlines to 10-25 testers | Project lead + Codex | Share `trustline.html`, collect public Stellar addresses only in the private `.ogcoin-campaigns/` tracker, then validate with `tools/trustline_campaign_status.py`. |
 | Next | P2 | Build recipient import workflow into console | Codex | Read Google Sheets CSV and produce validated local CSV for dry-run distribution. |
 | Done | P2 | Add first wallet designation record | Codex + project lead | Treasury, grant, and liquidity designations and activation records are published in `data/transparency-log.json`. |
@@ -82,6 +87,7 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 2. If used earlier, treat OGC as a bonus/grant with written consent and USD value documentation.
 3. Preserve required USD wages, withholding, FICA/FUTA, W-2 reporting, and state-law compliance.
 4. Publish internal custody, valuation, and opt-in policy before any employee distribution.
+5. Use `tools/payroll_pilot_check.py` against a private `.ogcoin-payroll/` CSV before any OGC employee, contractor, or grantee pilot.
 
 ## Recurring Operations
 
@@ -101,6 +107,13 @@ python3 tools/ogcoin_console.py --check
 
 # JSON status for other automation
 python3 tools/ogcoin_console.py --check --format json
+
+# Prepare a private payroll-pilot recipient tracker
+mkdir -p .ogcoin-payroll
+cp devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv .ogcoin-payroll/payroll_pilot_2026-07.csv
+
+# Check payroll-pilot readiness without creating or submitting payments
+python3 tools/payroll_pilot_check.py .ogcoin-payroll/payroll_pilot_2026-07.csv
 
 # Validate current public transparency records
 python3 tools/transparency_log.py validate

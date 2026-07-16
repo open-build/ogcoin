@@ -15,6 +15,7 @@
 .ogcoin-xdr/
 .ogcoin-campaigns/
 .ogcoin-payroll/
+.ogcoin-collabhub/
 
 # Python
 __pycache__/
@@ -131,6 +132,9 @@ trustline_campaign_*.csv
 !devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv
 payroll_pilot_*.csv
 !devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv
+collabhub_payment_requests_*.csv
+collabhub_payment_links_*.csv
+!devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv
 airdrop_config.json
 *_backup.txt
 *_pre_*.txt

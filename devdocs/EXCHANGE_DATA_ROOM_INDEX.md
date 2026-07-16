@@ -111,6 +111,7 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 | Trustline tracker checker | Drafted | `tools/trustline_campaign_status.py` checks private CSV rows without writing data. |
 | Trustline outreach copy | Drafted | `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md` includes public-safe messages for known contributors, employees/contractors, maintainers, and follow-ups. |
 | Payroll pilot readiness workflow | Drafted | `devdocs/PAYROLL_PILOT_READINESS.md`, `devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv`, and `tools/payroll_pilot_check.py` support review-only recipient readiness checks. |
+| CollabHub marketplace payment workflow | Drafted | `devdocs/COLLABHUB_MARKETPLACE_PAYMENTS.md`, `devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv`, and `tools/collabhub_payment_links.py` generate non-custodial checkout links for approved marketplace payments. |
 
 ## Do Not Submit Yet
 

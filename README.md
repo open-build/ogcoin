@@ -125,9 +125,12 @@ devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv
 devdocs/TRUSTLINE_OUTREACH_MESSAGES.md
 devdocs/PAYROLL_PILOT_READINESS.md
 devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv
+devdocs/COLLABHUB_MARKETPLACE_PAYMENTS.md
+devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv
 devdocs/EXCHANGE_READINESS_STATUS.json
 tools/trustline_campaign_status.py
 tools/payroll_pilot_check.py
+tools/collabhub_payment_links.py
 ```
 
 The current posture is `pre_application`: prepare the data room and run the 90-day traction sprint before submitting Coinbase, Kraken, or similar applications.
@@ -145,6 +148,34 @@ python3 tools/payroll_pilot_check.py .ogcoin-payroll/payroll_pilot_2026-07.csv
 ```
 
 See `devdocs/PAYROLL_PILOT_READINESS.md`. The checker masks addresses by default and never signs, submits, creates XDR, or reads secret keys.
+
+### CollabHub Marketplace Payments
+
+CollabHub marketplace payments should use the static OGC checkout as a non-custodial alternate payment link. Payroll should not be routed through marketplace checkout.
+
+Generate a single marketplace link:
+
+```bash
+python3 tools/collabhub_payment_links.py \
+  --request-id order-1001 \
+  --listing-id forge-support \
+  --recipient G...RECIPIENT \
+  --gross-amount 10 \
+  --online
+```
+
+Generate links from a private CSV:
+
+```bash
+mkdir -p .ogcoin-collabhub
+cp devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv .ogcoin-collabhub/collabhub_payment_requests_2026-07.csv
+python3 tools/collabhub_payment_links.py \
+  --csv .ogcoin-collabhub/collabhub_payment_requests_2026-07.csv \
+  --output .ogcoin-collabhub/collabhub_payment_links_2026-07.csv \
+  --online
+```
+
+See `devdocs/COLLABHUB_MARKETPLACE_PAYMENTS.md`. The generator validates policy limits and trustlines, then produces checkout URLs only. It never signs, submits, creates XDR, or reads secret keys.
 
 The public static checkout at `checkout.html` provides the same policy checks in the browser. It supports direct Freighter authorization on Stellar Mainnet and unsigned XDR export for other signing tools. The page never asks for or stores secret keys.
 See `devdocs/IMPACT_CHECKOUT_RUNBOOK.md` for the architecture, operator workflow, supported link parameters, and safeguards.

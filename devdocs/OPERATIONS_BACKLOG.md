@@ -27,6 +27,7 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 - Exchange readiness: initial plan, data-room checklist, legal brief, whitepaper draft, status snapshot, and 90-day traction sprint are in `devdocs/EXCHANGE_READINESS_PLAN.md`, `devdocs/EXCHANGE_DATA_ROOM_INDEX.md`, `devdocs/LEGAL_REVIEW_BRIEF.md`, `devdocs/OGC_WHITEPAPER_DRAFT.md`, `devdocs/EXCHANGE_READINESS_STATUS.json`, and `devdocs/EXCHANGE_TRACTION_SPRINT.md`. Trustline campaign tracking uses `devdocs/TRUSTLINE_CAMPAIGN_TRACKER.md` and `tools/trustline_campaign_status.py`.
 - Payroll pilot readiness: optional supplemental OGC award workflow is documented in `devdocs/PAYROLL_PILOT_READINESS.md`, with private recipient template `devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv` and local checker `tools/payroll_pilot_check.py`.
 - Trustline outreach: public-safe message copy for known contributors, employees/contractors, maintainers, and follow-ups is in `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md`.
+- CollabHub marketplace payment readiness: non-custodial marketplace checkout link generation is documented in `devdocs/COLLABHUB_MARKETPLACE_PAYMENTS.md`, with private request template `devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv` and local generator `tools/collabhub_payment_links.py`.
 - Scheduled follow-up: active daily thread monitor for metadata, issuer state, liquidity, trustlines, and StellarExpert rating.
 
 ## Immediate Actions
@@ -59,6 +60,8 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 | Next | P1 | Run 90-day exchange traction sprint | Project lead + Codex | Grow opt-in trustlines, funded holders, impact checkout use, grants, and public impact reports without making price or listing promises. |
 | Done | P1 | Add payroll pilot readiness workflow | Codex | `devdocs/PAYROLL_PILOT_READINESS.md`, `devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv`, and `tools/payroll_pilot_check.py` support optional supplemental OGC awards without creating payments. |
 | Next | P0 | Run payroll pilot intake for 1-3 reviewed recipients | Project lead + counsel + payroll advisor | Use `.ogcoin-payroll/payroll_pilot_2026-07.csv`; keep ordinary fiat compensation unchanged; require written consent, tax/local-law/sanctions review, OGC trustline, and USD valuation before any payment. |
+| Done | P1 | Add CollabHub marketplace payment link workflow | Codex | `devdocs/COLLABHUB_MARKETPLACE_PAYMENTS.md`, `devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv`, and `tools/collabhub_payment_links.py` generate non-custodial OGC checkout URLs for approved marketplace payments. |
+| Next | P1 | Select one CollabHub listing for OGC payment pilot | Project lead + CollabHub owner | Recipient must add an OGC trustline, then generate a small `official_marketplace` checkout link and record the resulting transaction hash after payment. |
 | Done | P1 | Designate treasury, grant, and liquidity wallets | Project lead + Codex | All three public roles are published; treasury, grant, and liquidity wallets are active with bounded OGC trustlines. |
 | Done | P1 | Add trustline outreach message kit | Codex | `devdocs/TRUSTLINE_OUTREACH_MESSAGES.md` gives conservative copy for known contributors, overseas workers, maintainers, and follow-ups. |
 | Next | P1 | Grow opt-in trustlines to 10-25 testers | Project lead + Codex | Share `trustline.html`, collect public Stellar addresses only in the private `.ogcoin-campaigns/` tracker, then validate with `tools/trustline_campaign_status.py`. |
@@ -80,6 +83,14 @@ This is the working list for getting OGCoin from "asset exists" to "credible, di
 3. Run dry-run reports before every distribution.
 4. Use a distribution account, not the issuer, for regular payments.
 5. Record every distribution batch with transaction hashes and purpose.
+
+## CollabHub Marketplace Payment Readiness
+
+1. Use OGC checkout only for official marketplace, campaign, app checkout, or sponsorship flows.
+2. Keep payroll, contractor wage replacement, grants, refunds, treasury disbursements, and direct peer-to-peer payments outside the 95/5 marketplace checkout flow.
+3. Store only public Stellar addresses and public-safe references in checkout links.
+4. Verify the recipient OGC trustline before generating a payer-facing link.
+5. Verify the completed transaction hash before marking a CollabHub order as paid.
 
 ## Payroll Readiness
 
@@ -114,6 +125,16 @@ cp devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv .ogcoin-payroll/payroll_pilot_20
 
 # Check payroll-pilot readiness without creating or submitting payments
 python3 tools/payroll_pilot_check.py .ogcoin-payroll/payroll_pilot_2026-07.csv
+
+# Prepare private CollabHub marketplace OGC payment request files
+mkdir -p .ogcoin-collabhub
+cp devdocs/COLLABHUB_PAYMENT_REQUEST_TEMPLATE.csv .ogcoin-collabhub/collabhub_payment_requests_2026-07.csv
+
+# Generate non-custodial CollabHub checkout links
+python3 tools/collabhub_payment_links.py \
+  --csv .ogcoin-collabhub/collabhub_payment_requests_2026-07.csv \
+  --output .ogcoin-collabhub/collabhub_payment_links_2026-07.csv \
+  --online
 
 # Validate current public transparency records
 python3 tools/transparency_log.py validate

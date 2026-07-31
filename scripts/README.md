@@ -29,3 +29,17 @@ After activation, run:
 The script defaults to the Buildly marketplace wallet and a `1000 OGC` trust
 limit. It verifies that the entered seed controls the expected wallet, performs
 a dry review, and submits only after the operator types `TRUST OGC` exactly.
+
+## Pay the Publisher pilot
+
+Run after the production listing is configured and the payer holds at least
+`10 OGC`:
+
+```bash
+./scripts/pay-publisher-pilot.sh
+```
+
+The default payer is the existing account holding the current non-reserve OGC
+inventory. The script creates a fresh CollabHub order, validates every checkout
+parameter, builds an atomic `9.5/0.5 OGC` transaction, prompts invisibly for the
+payer seed, and submits only after the operator types `PAY 10 OGC` exactly.

@@ -165,7 +165,8 @@ def build_payment(args: argparse.Namespace) -> None:
     if find_native_balance(source_record) < required_xlm:
         raise ImpactPaymentError("source does not have enough spendable XLM for reserves and fees")
 
-    memo = f"impact:{args.reference}"
+    # Official checkout and CollabHub settlement verification share this memo contract.
+    memo = f"OGC:{args.reference}"
     expires_at = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=15)
     envelope = (
         TransactionBuilder(

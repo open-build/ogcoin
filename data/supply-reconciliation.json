@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1",
+  "network": "Stellar Public Network",
+  "checked_at": "2026-07-31T14:40:00Z",
+  "asset": {
+    "code": "OGC",
+    "issuer": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57"
+  },
+  "methodology": {
+    "outstanding_supply": "Sum of OGC balances on authorized trustlines outside the issuer account.",
+    "circulating_supply": "Not stated as market float while all current trustline balances belong to designated organizational accounts.",
+    "fixed_supply": false
+  },
+  "authorized_trustlines": 6,
+  "outstanding_supply_ogc": "999999501.3700000",
+  "organizational_balances_ogc": "999999501.3700000",
+  "non_organizational_balances_ogc": "0.0000000",
+  "accounts": [
+    {"role": "distribution", "address": "GDD6IVZJVY3ZFWJ5T5BCZDURLF64ZTQJDDR5X5A7XEDJYTEC6ISDGWZB", "balance_ogc": "999989999.0000000"},
+    {"role": "issuer_signer", "address": "GBZAC66WWHFU2FEOG5KECSEVR6EJO7BYK63UGB52SENDN4JEJTJEVK5L", "balance_ogc": "9501.3700000"},
+    {"role": "buildly_marketplace", "address": "GCJ6SWTI46G2BEJ3LQ72WBPTEQJ3PI2AMUCC4DUSGVOLSQXC3TW6EY6A", "balance_ogc": "0.0000000"},
+    {"role": "liquidity", "address": "GAL3OOPQRNZ3MFX3AUR45M7P2DBF5LWSH3XWFI5CN7SZEMQWLOOOCRRC", "balance_ogc": "1.0000000"},
+    {"role": "treasury", "address": "GDMAMIC6SBYCF4NUQ6RBTUIFB5WWWS3TTDHXNCOUOLDFEPK5XOOU525F", "balance_ogc": "0.0000000"},
+    {"role": "grant", "address": "GAY2LYDC2YSAQ4VBQTG64LFZZHUB52UP3ACBTWLBWBDFBNH3ZCIWYFQV", "balance_ogc": "0.0000000"}
+  ],
+  "notes": [
+    "The issuer remains active; this snapshot is not a fixed-supply claim.",
+    "All authorized trustlines in this snapshot correspond to roles published in the transparency log."
+  ]
+}

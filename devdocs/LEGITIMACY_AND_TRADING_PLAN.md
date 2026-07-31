@@ -28,7 +28,7 @@ This is the practical path for making OGCoin easier for wallets, traders, employ
    Done in transaction `8b17b271d53bd8f9df817648acd3aa80169005d0be9a032bcbe7467c06f3eb01`, ledger `62686761`.
 
 3. Confirm public org details.
-   `support@opengreencoin.com` and `assets/logo.png` must exist before treating the TOML as production-grade. Replace the placeholder city/country level address with the correct public business address if you want stronger exchange/wallet trust.
+   `team@open.build` and `assets/logo.png` must remain available before treating the TOML as production-grade. The approved public location is State of Oregon, USA; private diligence may still require a registered business address.
 
 4. Separate hot and cold accounts.
    Keep the issuer account cold. Use a distribution or treasury account for airdrops, grants, payroll, market making, and liquidity. The interim policy is published in `governance.html`; use `devdocs/WALLET_DESIGNATION_WORKSHEET.md` and add multisig and sane thresholds before moving meaningful value.

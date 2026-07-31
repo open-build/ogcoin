@@ -1,13 +1,13 @@
 # Open.Build Legal And Organization Intake Checklist
 
-Last updated: 2026-07-04
+Last updated: 2026-07-30
 
 Purpose: gather the organization facts needed before counsel review, whitepaper publication, exchange applications, scaled grants, liquidity expansion, or payroll use. Keep private documents out of the public repo unless leadership explicitly approves publication.
 
 ## How To Use This
 
 1. Fill this from source documents, not memory.
-2. Store private evidence in a private drive or counsel workspace, not in this repo.
+2. For records already available from authoritative public registries, record the lookup source rather than uploading or duplicating the underlying document.
 3. Update `devdocs/EXCHANGE_DATA_ROOM_INDEX.md` when an item moves from needed to complete.
 4. Do not submit Coinbase, Kraken, or other exchange applications until counsel and leadership approve the package.
 
@@ -15,28 +15,28 @@ Purpose: gather the organization facts needed before counsel review, whitepaper 
 
 | Field | Status | Value / Evidence Needed | Owner |
 | --- | --- | --- | --- |
-| Exact legal entity name | Needed | Confirm Open.Build legal name exactly as registered. | Project lead |
-| DBA / public project names | Needed | Open.Build, OpenGreenCoin, OGCoin, OGC; confirm approved usage. | Project lead + counsel |
-| Entity type | Needed | Nonprofit corporation, fiscal project, LLC, or other structure. | Project lead + counsel |
-| Formation jurisdiction | Needed | State/country of formation. | Project lead |
+| Exact legal entity name | Confirmed | Open Build. | Gregory Lind |
+| DBA / public project names | Partial | Open.Build is the public web style; OpenGreenCoin, OGCoin, and OGC are project/asset names. Confirm whether any are registered DBAs. | Gregory Lind + counsel |
+| Entity type | Confirmed | 501(c)(3) nonprofit organization. | Gregory Lind |
+| Formation jurisdiction | Confirmed | Oregon, USA. | Gregory Lind |
 | EIN / tax identifier | Private | Record privately for counsel and exchange diligence. Do not publish unless required. | Project lead |
-| Nonprofit / tax-exempt status | Needed | IRS determination letter, state registration, fiscal sponsorship agreement, or equivalent. | Project lead + counsel |
-| Good standing evidence | Needed | Certificate or current registry screenshot if available. | Project lead |
-| Public business address | Needed | Address suitable for SEP-1 and exchange diligence. | Project lead |
-| Official support email | Partial | Current: `support@opengreencoin.com`. Confirm mailbox ownership and monitoring. | Project lead |
-| Authorized listing contact | Needed | Name, title, email, phone, and authority. Keep private phone number out of repo. | Leadership |
+| Nonprofit / tax-exempt status | Confirmed; publicly verifiable | Open Build is a 501(c)(3). Verify through IRS Tax Exempt Organization Search; do not duplicate the determination record here. | Gregory Lind |
+| Good standing evidence | Public lookup | Verify current status through the Oregon Secretary of State registry when needed; do not archive registry documents here. | Project lead |
+| Public business address | Confirmed | State of Oregon, USA. | Gregory Lind |
+| Official support email | Confirmed | `team@open.build`. | Gregory Lind |
+| Authorized listing contact | Confirmed | Gregory Lind, authorized representative; `team@open.build`. Keep private phone details out of repo. | Gregory Lind |
 
 ## Governance And Authority
 
 | Field | Status | Evidence Needed | Owner |
 | --- | --- | --- | --- |
 | Board / leadership roster | Needed | Public-safe names, roles, bios, conflict policy. | Leadership |
-| Approval authority for exchange applications | Needed | Resolution or written approval path. | Leadership + counsel |
-| Approval authority for OGC grants | Needed | Who approves grants, limits, conflicts, and public records. | Leadership |
-| Approval authority for liquidity exposure | Needed | Who may raise exposure limits and under what conditions. | Leadership + counsel |
+| Approval authority for exchange applications | Interim | Gregory Lind; counsel review still required before submission. | Gregory Lind + counsel |
+| Approval authority for OGC grants | Interim | Gregory Lind, subject to published limits, conflict review, and public records. | Gregory Lind |
+| Approval authority for liquidity exposure | Interim | Gregory Lind, subject to published limits and counsel review before expansion. | Gregory Lind + counsel |
 | Treasury signer roles | Partial | Public signer policy exists; private custody owners need internal record. | Project lead |
 | Conflict-of-interest policy | Needed | Needed before grants and exchange diligence mature. | Leadership + counsel |
-| Incident response owner | Needed | Who handles signer compromise, site incident, bad distribution, or legal hold. | Leadership |
+| Incident response owner | Confirmed | Gregory Lind is the current owner. | Gregory Lind |
 
 ## Legal Review Inputs
 
@@ -67,11 +67,7 @@ Purpose: gather the organization facts needed before counsel review, whitepaper 
 
 Before counsel review, fill these minimum items:
 
-- exact legal entity name;
-- entity type and jurisdiction;
-- nonprofit/tax-exempt evidence location;
-- authorized listing contact;
-- leadership approval path;
-- public address decision;
-- whether OpenGreenCoin/OGCoin is an official program name, DBA, or project name.
-
+- Use the IRS Tax Exempt Organization Search and Oregon Secretary of State registry as the authoritative sources; do not duplicate public records here.
+- Direct reviewers to the authoritative public filing source for the Open Build–Buildly LLC parent/sole-member relationship rather than submitting a convenience copy.
+- Confirm whether OpenGreenCoin/OGCoin is a registered DBA or a project/asset name only.
+- Obtain the scoped counsel conclusions listed above before regulated or exchange activity.

@@ -1,6 +1,6 @@
 # OGCoin Exchange Data Room Index
 
-Last updated: 2026-07-06
+Last updated: 2026-07-30
 
 This is the working checklist for a future exchange, market-maker, wallet, legal, or institutional review package. Keep secrets, seed phrases, private payroll data, and private donor/customer data out of this data room.
 
@@ -8,12 +8,12 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 
 | Item | Status | Owner | Notes |
 | --- | --- | --- | --- |
-| Open.Build legal name | Needed | Project lead | Confirm exact legal entity name. |
-| Legal/org intake checklist | Drafted | Project lead | `devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md` tracks the required source facts. |
-| Nonprofit status evidence | Needed | Project lead + counsel | Add IRS determination letter, state nonprofit registration, fiscal sponsorship agreement, or equivalent, as applicable. |
-| Public business/contact address | Needed | Project lead | SEP-1 currently says United States only. A stronger public address may improve institutional review. |
+| Open Build legal name and jurisdiction | Confirmed | Gregory Lind | Open Build; Oregon 501(c)(3). Verify through the authoritative IRS and Oregon public registries. |
+| Legal/org intake checklist | Updated | Gregory Lind | `devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md` records the confirmed public-safe facts. |
+| Nonprofit status evidence | Confirmed; public lookup | Gregory Lind + counsel | Retrieve directly through IRS Tax Exempt Organization Search; do not duplicate the public record in this repository. |
+| Public business/contact address | Confirmed | Gregory Lind | State of Oregon, USA; `team@open.build`. |
 | Board/leadership roster | Needed | Project lead | Include public bios and conflict policy where appropriate. |
-| Authorized listing contact | Needed | Project lead | Name, title, email, phone, and authority to answer exchange diligence questions. |
+| Authorized listing contact | Confirmed | Gregory Lind | Gregory Lind; `team@open.build`. Keep private phone details outside the public repository. |
 | Board or leadership listing resolution | Needed | Counsel + leadership | Approves exchange applications and states who may communicate with exchanges. |
 
 ## 2. Asset Identity
@@ -34,8 +34,8 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Total issued supply memo | Needed | Reconcile Horizon supply fields, issuer reserves, distribution wallet, claimable balances, and outstanding balances. |
-| Circulating supply methodology | Needed | Define what counts as circulating versus treasury, distribution reserve, grants, and liquidity inventory. |
+| Total issued supply memo | Done | `data/supply-reconciliation.json`; reproduce with `python3 tools/supply_report.py`. |
+| Circulating supply methodology | Done | No market-float claim while all current trustline balances are held in designated organizational accounts. |
 | Issuance authority policy | Partial | Issuer is multisig-hardened, but not locked. Do not claim fixed supply unless separately approved and implemented. |
 | Distribution schedule | Needed | Include airdrops, grants, sponsorships, treasury, liquidity, and reserve treatment. |
 | Treasury cap policy | Partial | Current pilot caps exist. Any increase needs public approval. |
@@ -49,7 +49,7 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 | Treasury signer policy | Done | Tx `e89ac511c4a0ad764d8e2703b372f556c204a873c35f29f9969f9d1e84f4c493`; 2-of-3 for medium/high actions. |
 | Signer custody memo | Needed | Public-safe description of backup, recovery, and access control. Do not include seeds. |
 | Emergency recovery policy | Needed | Include key rotation, compromised signer response, and incident reporting. |
-| Treasury approval workflow | Needed | Who approves grants, liquidity, policy updates, and exchange activity. |
+| Treasury approval workflow | Interim | Gregory Lind is the current approver; published multisig and policy limits remain mandatory. |
 
 ## 5. Legal And Compliance
 
@@ -67,10 +67,10 @@ This is the working checklist for a future exchange, market-maker, wallet, legal
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Technical asset description | Needed | Stellar classic asset, issuer account, trustlines, path payments, order book behavior, reserves. |
+| Technical asset description | Done | Whitepaper and public metadata describe the Stellar classic asset, issuer, trustlines, and policy boundaries. |
 | Smart contract audit | Not applicable | OGC is a Stellar classic issued asset, not a smart contract token. Explain this clearly. |
 | Website/source audit | Needed | Static site, GitHub Pages, ForgeWeb workflow, CI checks. |
-| Wallet integration notes | Needed | Trustline instructions and supported wallets. |
+| Wallet integration notes | Done | `trustline.html` documents supported onboarding paths. |
 | Incident history | Needed | Include signer/lobstr recovery lessons without exposing private data. |
 
 ## 7. Market And Traction

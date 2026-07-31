@@ -35,17 +35,20 @@ DISTRIBUTION_ACCOUNT = "GDD6IVZJVY3ZFWJ5T5BCZDURLF64ZTQJDDR5X5A7XEDJYTEC6ISDGWZB
 ISSUER_SIGNER = "GBZAC66WWHFU2FEOG5KECSEVR6EJO7BYK63UGB52SENDN4JEJTJEVK5L"
 
 DEFAULT_ROLES = ("treasury", "grant", "liquidity")
+SUPPORTED_ROLES = (*DEFAULT_ROLES, "buildly_marketplace")
 
 ROLE_PURPOSES = {
     "treasury": "Cold or low-frequency reserves and approved program funding.",
     "grant": "Approved open source project grants and community allocations.",
     "liquidity": "Tiny, policy-limited OGC/XLM test activity after approval.",
+    "buildly_marketplace": "Buildly LLC seller revenue and reviewed refunds for approved CollabHub OGC listings.",
 }
 
 ROLE_FIRST_STEPS = {
     "treasury": "Fund with minimum XLM reserve; keep cold unless an approved movement is needed.",
     "grant": "Fund with minimum XLM reserve and add OGC trustline before receiving OGC inventory.",
     "liquidity": "Fund with minimum XLM reserve, add OGC trustline, then keep market activity blocked until limits are approved.",
+    "buildly_marketplace": "Fund with minimum XLM reserve, add the OGC trustline, then configure only approved Buildly-owned CollabHub listings.",
 }
 
 
@@ -91,7 +94,10 @@ def markdown_table_row(values: list[str]) -> str:
 def wallet_designation_command(wallets: list[RoleWallet]) -> str:
     parts = ["python3 tools/ogcoin_next_steps.py wallet-designation"]
     for wallet in wallets:
-        parts.append(f"  --{wallet.role} {wallet.public_key}")
+        if wallet.role in DEFAULT_ROLES:
+            parts.append(f"  --{wallet.role} {wallet.public_key}")
+    if len(parts) == 1:
+        return "# No core-wallet designation command is needed for this marketplace role."
     return " \\\n".join(parts)
 
 
@@ -131,7 +137,7 @@ def build_public_markdown(wallets: list[RoleWallet], secret_output: Path | None)
             wallet_designation_command(wallets),
             "```",
             "",
-            "Then run each printed `tools/transparency_log.py designate-account` command with `--dry-run`, review the output, remove `--dry-run` only after approval, and commit the transparency log update.",
+            "For treasury, grant, or liquidity roles, run each printed designation command first as a dry run. Marketplace wallets use a separate public designation after their trustline and custody are confirmed.",
             "",
             "## Activation Checklist",
             "",
@@ -198,7 +204,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--role",
         action="append",
-        choices=DEFAULT_ROLES,
+        choices=SUPPORTED_ROLES,
         help="Role to generate. May be repeated. Defaults to treasury, grant, and liquidity.",
     )
     parser.add_argument(

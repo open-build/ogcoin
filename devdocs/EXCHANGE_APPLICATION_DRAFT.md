@@ -25,7 +25,7 @@ Reasons:
 - tokenomics and circulating supply memo are not complete;
 - trustline adoption is low;
 - market quality is not ready for a major centralized exchange;
-- Open.Build authorized listing contact and approval resolution are not recorded;
+- Gregory Lind is the authorized representative; counsel review and any application-specific approval record remain incomplete;
 - Stellar classic asset support may require custom integration review.
 
 ## Project Summary
@@ -40,8 +40,8 @@ Reasons:
 | Public site | `https://www.opengreencoin.com/` |
 | SEP-1 metadata | `https://www.opengreencoin.com/.well-known/stellar.toml` |
 | Explorer | `https://stellar.expert/explorer/public/asset/OGC-GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57` |
-| Sponsor / maintainer | Open.Build |
-| Organization status | Needs exact legal entity and nonprofit evidence |
+| Sponsor / maintainer | Open Build, an Oregon 501(c)(3) nonprofit organization |
+| Organization status | Open Build, an Oregon 501(c)(3); reviewers should verify directly through authoritative IRS and Oregon public registries |
 | Project mission | Support open-source funding, developer education, and transparent public-good impact experiments |
 | Whitepaper | Draft: `devdocs/OGC_WHITEPAPER_DRAFT.md` |
 | Transparency log | `https://www.opengreencoin.com/transparency.html` |
@@ -126,7 +126,7 @@ Kraken asks issuers to submit one application per token and not use support tick
 
 ## Minimum Before Submission
 
-- exact Open.Build legal name and nonprofit evidence;
+- direct authoritative registry verification of IRS status, Oregon entity status, and the filed Open Build–Buildly LLC relationship;
 - authorized listing contact;
 - leadership or board application approval;
 - counsel-reviewed legal memo;
@@ -135,4 +135,3 @@ Kraken asks issuers to submit one application per token and not use support tick
 - custody and signer-control memo;
 - market-quality plan;
 - stronger adoption metrics from the 90-day sprint.
-

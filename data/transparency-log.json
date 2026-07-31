@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated_at": "2026-06-27T17:10:10Z",
+  "updated_at": "2026-07-31T15:44:27Z",
   "network": {
     "name": "Stellar Public Network",
     "passphrase": "Public Global Stellar Network ; September 2015"
@@ -48,6 +48,12 @@
       "address": "GAL3OOPQRNZ3MFX3AUR45M7P2DBF5LWSH3XWFI5CN7SZEMQWLOOOCRRC",
       "status": "active",
       "policy": "Public liquidity test account for policy-limited OGC/XLM market activity; must stay within approved exposure limits and public reconciliation rules."
+    },
+    {
+      "role": "buildly_marketplace",
+      "address": "GCJ6SWTI46G2BEJ3LQ72WBPTEQJ3PI2AMUCC4DUSGVOLSQXC3TW6EY6A",
+      "status": "active",
+      "policy": "Buildly LLC marketplace recipient for approved CollabHub OGC listings; no issuer, treasury, grant, payroll, or liquidity operations."
     }
   ],
   "entries": [
@@ -422,6 +428,24 @@
       "links": [
         "https://www.opengreencoin.com/governance.html",
         "https://stellar.expert/explorer/public/tx/e89ac511c4a0ad764d8e2703b372f556c204a873c35f29f9969f9d1e84f4c493"
+      ]
+    },
+    {
+      "id": "2026-07-31-buildly-marketplace-wallet-designated",
+      "date": "2026-07-31",
+      "category": "governance",
+      "status": "published",
+      "title": "Buildly marketplace wallet activated and designated",
+      "summary": "Activated the Buildly LLC marketplace recipient, established its 1000 OGC trustline, and designated it for the approved CollabHub Publisher pilot.",
+      "account_role": "buildly_marketplace",
+      "account": "GCJ6SWTI46G2BEJ3LQ72WBPTEQJ3PI2AMUCC4DUSGVOLSQXC3TW6EY6A",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "transaction_hash": "453a25710d8e751f211d28173b68dbbc17eff767a01a922816749e2066ab62ab",
+      "ledger": 63734871,
+      "links": [
+        "https://stellar.expert/explorer/public/tx/229f10d13cc9cc19b11449e1614d222772cc5f86274f117ef9a3a301c2d99378",
+        "https://stellar.expert/explorer/public/tx/453a25710d8e751f211d28173b68dbbc17eff767a01a922816749e2066ab62ab"
       ]
     }
   ],

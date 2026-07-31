@@ -12,15 +12,15 @@ ORG_NAME="Open Build"
 ORG_DBA="OGCoin"
 ORG_URL="https://www.opengreencoin.com"
 ORG_LOGO="https://www.opengreencoin.com/assets/logo.png"
-ORG_DESCRIPTION="Open.Build is the nonprofit sponsor and maintainer of OGCoin (OGC), a Stellar mainnet asset used to support open source software funding, developer education, and transparent community grant experiments."
-ORG_PHYSICAL_ADDRESS="United States"
-ORG_OFFICIAL_EMAIL="support@opengreencoin.com"
-ORG_SUPPORT_EMAIL="support@opengreencoin.com"
+ORG_DESCRIPTION="Open Build is an Oregon 501(c)(3) nonprofit organization and the sponsor and maintainer of OGCoin (OGC), a Stellar mainnet asset used to support open source software funding, developer education, and transparent community grant experiments."
+ORG_PHYSICAL_ADDRESS="State of Oregon, USA"
+ORG_OFFICIAL_EMAIL="team@open.build"
+ORG_SUPPORT_EMAIL="team@open.build"
 ORG_GITHUB="open-build"
 
 [[PRINCIPALS]]
 name="Open Build"
-email="support@opengreencoin.com"
+email="team@open.build"
 github="open-build"
 
 [[CURRENCIES]]

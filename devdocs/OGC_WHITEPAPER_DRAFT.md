@@ -24,9 +24,11 @@ The initial social-purpose policy routes 5 percent of official app, campaign, ma
 
 ## 3. Sponsor And Maintainer
 
-Sponsor and maintainer: Open.Build.
+Sponsor and maintainer: Open Build, an Oregon 501(c)(3) nonprofit organization.
 
-Open.Build should add the exact legal entity name, nonprofit evidence, public contact details, authorized representatives, and any fiscal sponsorship or tax-exempt status documentation before this whitepaper is published or used for exchange review.
+Open Build is the nonprofit parent and sole member of Buildly LLC, its wholly owned, for-profit operating subsidiary, effective January 28, 2026. Buildly is the first commercial OGC integration partner through CollabHub but does not custody user keys, operate an OGC exchange, or promise OGC liquidity or value. Gregory Lind is the current authorized representative and interim operational approver. Public contact: `team@open.build`; public location: State of Oregon, USA.
+
+Formation, tax-exemption, and subsidiary facts should be verified through their authoritative public filing sources rather than duplicated in this repository. Privileged counsel advice and nonpublic governance material remain outside the public repository.
 
 ## 4. Asset Details
 
@@ -56,19 +58,23 @@ Treasury governance:
 
 ## 6. Tokenomics
 
-This section needs a reconciled supply memo before publication.
+The ledger-derived supply snapshot updated 2026-07-31 is recorded in
+`data/supply-reconciliation.json` and reproduced by `tools/supply_report.py`.
 
-Required content:
+- Total OGC held by authorized trustlines: `999,999,501.3700000`.
+- Distribution reserve: `999,989,999.0000000`.
+- Issuer-signer account: `9,501.3700000`.
+- Liquidity account: `1.0000000`.
+- Treasury account: `0.0000000`.
+- Grant account: `0.0000000`.
+- Buildly marketplace account: `0.0000000`.
+- Non-organizational holders in this snapshot: zero.
 
-- issued supply;
-- circulating supply methodology;
-- distribution reserve;
-- treasury allocation;
-- grant allocation;
-- liquidity inventory;
-- claimable balances;
-- future issuance policy;
-- caps and approval requirements.
+For this report, “outstanding supply” means OGC balances held outside the issuer
+account. “Circulating supply” is not presented as a market-float figure because
+all current balances are held by designated organizational accounts. The issuer
+remains active, so this is a point-in-time ledger reconciliation, not a fixed or
+maximum-supply claim.
 
 Current public policy: no additional OGC should be issued without a public proposal, approval by project leadership, a waiting period of at least seven days, and a post-transaction ledger record.
 
@@ -164,4 +170,3 @@ Long-term:
 - Impact policy: `https://www.opengreencoin.com/impact-policy.html`
 - Liquidity policy: `https://www.opengreencoin.com/liquidity-policy.html`
 - Transparency log: `https://www.opengreencoin.com/transparency.html`
-

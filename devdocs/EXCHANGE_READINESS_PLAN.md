@@ -133,7 +133,7 @@ Exit criteria:
 ## Immediate Next Actions
 
 1. Review and complete the data room index.
-2. Fill `devdocs/LEGAL_ORG_INTAKE_CHECKLIST.md` with the exact Open.Build legal and nonprofit details.
+2. Record authoritative public lookup references for IRS status, Oregon entity status, and the Buildly LLC relationship without duplicating the source records in this repository.
 3. Fill the whitepaper draft with final tokenomics and Open.Build nonprofit details.
 4. Ask counsel to review the legal brief before any major-exchange outreach.
 5. Start the trustline campaign tracker and 90-day traction sprint.

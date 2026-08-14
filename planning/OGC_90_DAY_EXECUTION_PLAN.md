@@ -1,7 +1,7 @@
 # OGC Legitimization and Circulation — 90-Day Working Plan
 
 Planning window: August 3–October 30, 2026
-Status: active working plan; reconciled 2026-07-29; dates are targets, not public commitments
+Status: active working plan; re-baselined 2026-08-14; dates are targets, not public commitments
 
 ## Desired outcome
 
@@ -125,7 +125,7 @@ Every Friday:
 - Select one CollabHub listing for an internal-only payment rehearsal.
 - Create the project in Buildly Labs and import or enter the backlog from `planning/ogc-labs-backlog.csv`.
 
-## Reconciliation note — 2026-07-29
+## Re-baseline note — 2026-08-14
 
 Completed or substantially implemented:
 
@@ -143,3 +143,23 @@ Still requires human or pilot evidence:
 - Final whitepaper approval.
 - A real known-party CollabHub settlement and refund rehearsal.
 - Participant onboarding, contributor awards, microgrants, and recurring circulation reports.
+
+## Revised milestone sequence
+
+The program is approximately four to seven weeks ahead on technical and public-record infrastructure. The remaining schedule now emphasizes approval, controlled use, and evidence collection rather than additional foundational implementation.
+
+| Milestone | Revised target | Position |
+| --- | --- | --- |
+| Open Build–Buildly relationship record | Completed 2026-07-30 | Complete |
+| Supply and organizational-wallet reconciliation | Completed 2026-07-31 | Complete |
+| CollabHub production implementation | Completed 2026-07-31 | Complete except live settlement/refund evidence |
+| Governance resolution draft approval | 2026-08-14 | Keep approval gate |
+| Focused counsel brief | 2026-08-21 | Keep legal gate |
+| First known-party CollabHub payment | 2026-08-21 | Pulled forward from 2026-10-02 |
+| Initial pilot participant onboarding | 2026-08-28 | Pulled forward from 2026-09-25 |
+| Governance and Supply Package v1.0 | 2026-09-04 | Keep approval gate |
+| Coordinated public disclosures | 2026-09-11 | Publish only after applicable counsel disposition |
+| First microgrant cohort | 2026-09-18 | Pulled forward from 2026-10-09 |
+| First circulation and treasury report | 2026-09-30 | Pulled forward from 2026-10-16 |
+| Liquidity decision gate | 2026-10-23 | Unchanged; requires usage and legal evidence |
+| 90-day review | 2026-10-30 | Unchanged |

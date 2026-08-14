@@ -9,10 +9,10 @@ X-WR-TIMEZONE:America/Los_Angeles
 BEGIN:VEVENT
 UID:ogc-kickoff-20260803@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20260803
-DTEND;VALUE=DATE:20260804
-SUMMARY:OGC 90-day program kickoff
-DESCRIPTION:Confirm owners, decision cadence, private/public boundaries, and target pilot scope.
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+SUMMARY:Completed — OGC 90-day program kickoff
+DESCRIPTION:Completed early. Owners, decision cadence, private/public boundaries, and target pilot scope were recorded.
 CLASS:PRIVATE
 STATUS:CONFIRMED
 END:VEVENT
@@ -30,12 +30,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ogc-entity-record-20260807@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20260807
-DTEND;VALUE=DATE:20260808
-SUMMARY:Draft Open Build–Buildly relationship record
-DESCRIPTION:Record exact entities, acquisition or management structure, effective date, IP ownership, issuer control, treasury control, and related-party policy.
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260731
+SUMMARY:Completed — Open Build–Buildly relationship record
+DESCRIPTION:Completed early. Recorded legal entities, ownership structure, effective date, authority, issuer and treasury boundaries, and public-record verification approach.
 CLASS:PRIVATE
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ogc-governance-resolution-20260814@opengreencoin.com
@@ -60,12 +60,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ogc-supply-reconciliation-20260828@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20260828
-DTEND;VALUE=DATE:20260829
-SUMMARY:Complete OGC supply and wallet reconciliation
-DESCRIPTION:Reconcile issued and circulating supply, organizational wallet balances, allocations, future issuance controls, and ledger evidence.
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+SUMMARY:Completed — OGC supply and wallet reconciliation
+DESCRIPTION:Completed early. Ledger-derived supply and all organizational trustlines reconcile through the public report tool and snapshot.
 CLASS:PRIVATE
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ogc-public-package-20260904@opengreencoin.com
@@ -90,18 +90,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ogc-collabhub-ready-20260918@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20260918
-DTEND;VALUE=DATE:20260919
-SUMMARY:CollabHub OGC pilot implementation ready
-DESCRIPTION:Add order fields, server-side Stellar verification, duplicate prevention, quote policy, refund controls, and seller opt-in.
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+SUMMARY:Completed — CollabHub OGC pilot implementation ready
+DESCRIPTION:Production includes seller opt-in, fixed OGC quote data, exact Stellar verification, replay prevention, dedicated Buildly recipient, and guarded CLI payment. Live settlement and refund evidence remain separate milestones.
 CLASS:PRIVATE
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ogc-pilot-onboarding-20260925@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20260925
-DTEND;VALUE=DATE:20260926
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
 SUMMARY:Onboard first OGC pilot participants
 DESCRIPTION:Target 5–10 known sellers or projects plus contributor-award participants. Verify consent, trustlines, terms, and public-safe references.
 CLASS:PRIVATE
@@ -110,8 +110,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ogc-first-marketplace-payment-20261002@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20261002
-DTEND;VALUE=DATE:20261003
+DTSTART;VALUE=DATE:20260821
+DTEND;VALUE=DATE:20260822
 SUMMARY:Verify first CollabHub OGC payment
 DESCRIPTION:Execute a low-value known-party payment, verify both 95/5 operations, record the order privately, and publish only approved public-safe evidence.
 CLASS:PRIVATE
@@ -120,8 +120,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ogc-microgrant-selection-20261009@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20261009
-DTEND;VALUE=DATE:20261010
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260919
 SUMMARY:Select first OGC microgrant cohort
 DESCRIPTION:Target three projects using published criteria, conflict checks, milestone terms, trustlines, and documented decisions.
 CLASS:PRIVATE
@@ -130,8 +130,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ogc-monthly-reconciliation-20261016@opengreencoin.com
 DTSTAMP:20260728T170000Z
-DTSTART;VALUE=DATE:20261016
-DTEND;VALUE=DATE:20261017
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
 SUMMARY:Publish first circulation and treasury report
 DESCRIPTION:Report holders, active users, marketplace payments, awards, grants, treasury contributions, wallet balances, concentration, and exceptions.
 CLASS:PRIVATE

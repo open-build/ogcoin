@@ -10,8 +10,7 @@ Visit the live site at: [https://www.opengreencoin.com/](https://www.opengreenco
 
 This site is built using ForgeWeb, an AI-powered static site generator with a local admin interface.
 
-- `ForgeWeb/` is the editable upstream submodule from `Buildly-Marketplace/ForgeWeb`.
-- `ForgeWeb-0.5.0/` is the older vendored copy kept for compatibility while the submodule transition is verified.
+ForgeWeb is not part of this repo. One shared ForgeWeb (`Buildly-Marketplace/ForgeWeb`) manages several sites: check this repo out in its `sites/` folder. See `devdocs/MULTI-SITE.md` there.
 
 ### Site Structure
 
@@ -41,11 +40,7 @@ ogcoin/
 │       └── deploy.yml     # GitHub Pages deployment
 ├── .well-known/
 │   └── stellar.toml       # Stellar SEP-1 issuer metadata
-├── ForgeWeb/              # ForgeWeb upstream submodule
-└── ForgeWeb-0.5.0/        # Legacy ForgeWeb tooling copy
-    ├── admin/             # Local admin interface
-    ├── templates/         # HTML templates
-    └── ...               # Other ForgeWeb files
+└── tools/                 # Local operator tools
 ```
 
 ## 🛠️ Development
@@ -58,12 +53,11 @@ ogcoin/
    ```
 
 2. **Open Admin Interface**:
-   - Navigate to `http://localhost:8000/admin/`
+   - Open the `/admin/` address it prints and choose Open Green Coin
    - Use the interface to edit content and manage the site
 
 3. **Preview Changes**:
-   - The same server previews the site at `http://localhost:8000/`
-   - The helper script sets `WEBSITE_ROOT=..` so ForgeWeb edits the repo root site files
+   - Use **Preview Site** in the admin sidebar
 
 ### Local OGCoin Console
 

@@ -297,7 +297,7 @@ Inventory local Stellar secret keys without exposing the `S...` values:
 
 ```bash
 python3 stellar_secret_inventory.py \
-  ~/Projects/me/mytrader \
+  ~/Projects/Personal/mytrader \
   ~/Documents \
   ~/Desktop \
   ~/Downloads
@@ -309,7 +309,7 @@ Inventory possible Lobstr/Vault recovery phrases without exposing the phrase wor
 
 ```bash
 python3 vault_phrase_inventory.py \
-  ~/Projects/me/mytrader \
+  ~/Projects/Personal/mytrader \
   ~/Documents \
   ~/Desktop \
   ~/Downloads \

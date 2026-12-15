@@ -86,7 +86,7 @@ Command:
 Output:
 
 ```text
-OK: /Users/greglind/Projects/open-build/ogcoin/data/transparency-log.json is valid (10 entries, 6 accounts).
+OK: /Users/greglind/Projects/Buildly/open-build/ogcoin/data/transparency-log.json is valid (10 entries, 6 accounts).
 ```
 
 ### Public account roles

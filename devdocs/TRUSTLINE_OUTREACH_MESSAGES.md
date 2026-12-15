@@ -70,7 +70,7 @@ If you would rather not participate, no action is needed.
 ## Private Tracker Commands
 
 ```bash
-cd /Users/greglind/Projects/open-build/ogcoin
+cd /Users/greglind/Projects/Buildly/open-build/ogcoin
 mkdir -p .ogcoin-campaigns
 cp devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv .ogcoin-campaigns/trustline_campaign_2026-07.csv
 python3 tools/trustline_campaign_status.py .ogcoin-campaigns/trustline_campaign_2026-07.csv

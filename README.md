@@ -355,3 +355,7 @@ This project is open source. See the LICENSE file for details.
 ---
 
 Built with ❤️ using [ForgeWeb](https://buildly.io) by the Open Build community.
+
+### Merchant pilot
+
+Follow the [current roadmap](planning/OGC_90_DAY_EXECUTION_PLAN.md) and [Publisher rehearsal](devdocs/COLLABHUB_PUBLISHER_PILOT.md). CollabHub hosts order creation, verification and digital delivery. Its docs/OGC_STORE.md describes the NullRecords catalog. The static checkout alone does not issue entitlements.

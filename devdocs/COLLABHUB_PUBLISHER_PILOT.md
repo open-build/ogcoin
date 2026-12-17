@@ -65,3 +65,14 @@ The checkout will atomically route `9.5 OGC` to Publisher and `0.5 OGC` to the O
 - [ ] Rehearse or document the separate recipient-leg and treasury-leg refund process.
 
 Never enter or transmit a Stellar secret key, recovery phrase, or wallet password.
+
+## December 17, 2026 rehearsal
+
+- [x] Read-only mainnet preflight passed for the approved Publisher and treasury trustlines at 10 OGC. This check did not create an order or submit a payment.
+- [x] Local Django test with simulated Horizon responses verified the Publisher receipt and 9.5/0.5 split. Separate tests cover duplicate claims.
+- [ ] Deploy the CollabHub receipt flow and migration. Recheck the listing, price, recipient and treasury capacity before signing.
+- [ ] Start from the Publisher listing and keep the receipt tab open. Use the generated order reference, never a standalone preflight link. Return the public hash to the same tab. Confirm one verified order, manually deliver the license once and record the hash in the transparency log without buyer details.
+
+### Refund rehearsal
+
+Pause fulfillment. Verify the original payer, both amounts and prior refund history against the original hash. Confirm the return address with the buyer through a private channel, especially for custodial wallets. Obtain separate seller and treasury approvals. Return 9.5 OGC from Publisher and 0.5 from the treasury via direct transfers without another split. Record each confirmed hash privately against the order, retry only an outstanding leg and mark the order refunded only after both reconcile. Publish a redacted summary. No automated refund or live rehearsal has run.

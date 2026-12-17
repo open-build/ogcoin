@@ -1,7 +1,39 @@
+# OGC merchant pilot — 90 days from kickoff
+
+Targets only. Keep exchange applications and liquidity funding off the critical path.
+
+## Days 1–15 — Verify one Publisher order
+
+The approved CollabHub rehearsal costs 10 OGC. Check 9.5 OGC to Publisher and 0.5 to the treasury, reject a duplicate claim and rehearse both refund legs. Settlement is still unconfirmed.
+
+## Days 16–30 — Open a small NullRecords catalog
+
+Test one ebook, one lossless album and one audiobook. Show the split before signing. Verify delivery and offer a separate donation with no download. Prices and recipient approval are pending.
+
+## Days 31–45 — Test optional rewards
+
+Invite 25 participants to earn and spend OGC. Record the cost of rewards and how many people use them again.
+
+## Days 46–60 — Test international invoices
+
+Keep invoices in local currency. Evaluate bank transfers and optional USDC in two countries after checking provider coverage, fees and local requirements. Keep wages in ordinary payroll. Any extra OGC award needs separate review and consent.
+
+## Days 61–75 — Invite three independent sellers
+
+Give each seller a fixed OGC catalog, a verified receipt and a refund process. Confirm that sellers can spend what they receive.
+
+## Days 76–90 — Review repeat purchases
+
+Aim for 100 verified purchases and 20 repeat buyers. Publish aggregate results, refunds and treasury receipts. Review liquidity only after measuring demand. An exchange listing is optional.
+
+---
+
+## Historical planning reference (superseded)
+
 # OGC Legitimization and Circulation — 90-Day Working Plan
 
 Planning window: August 3–October 30, 2026
-Status: active working plan; re-baselined 2026-08-14; dates are targets, not public commitments
+Status: archived; re-baselined 2026-08-14; dates are targets, not public commitments
 
 ## Desired outcome
 

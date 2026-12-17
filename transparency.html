@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OGCoin Transparency Log | Open Build</title>
+    <title>OGCoin Transparency Dashboard | Open Build</title>
     <meta name="description" content="Public transparency log for OGCoin governance actions, treasury records, airdrops, grants, liquidity activity, and known public accounts.">
     <link rel="canonical" href="https://www.opengreencoin.com/transparency.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.opengreencoin.com/transparency.html">
-    <meta property="og:title" content="OGCoin Transparency Log">
+    <meta property="og:title" content="OGCoin Transparency Dashboard">
     <meta property="og:description" content="Public OGCoin records for governance, distributions, grants, treasury, and liquidity activity.">
     <meta property="og:image" content="https://www.opengreencoin.com/assets/logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -74,13 +74,29 @@
                 <p class="inline-flex items-center bg-white/15 border border-white/25 rounded-md px-3 py-1 text-sm font-semibold mb-6">
                     Public records
                 </p>
-                <h1 class="text-4xl md:text-5xl font-bold mb-5">Transparency Log</h1>
+                <h1 class="text-4xl md:text-5xl font-bold mb-5">OGC transparency dashboard</h1>
                 <p class="text-xl text-blue-100 max-w-4xl">
-                    This log records OGCoin governance actions, policy publications, public account roles, future airdrops, grant batches, treasury movement, and liquidity activity. It is designed to be readable by people and available as JSON for tooling.
+                    Check who controls OGC, where it is held and what liquidity exists. Compare current Stellar data with the published decisions below.
                 </p>
             </div>
         </section>
 
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10" aria-labelledby="ledger-title">
+            <div class="flex flex-wrap gap-4 items-center justify-between">
+                <h2 id="ledger-title" class="text-3xl font-bold text-gray-900">Stellar mainnet</h2>
+                <button class="rounded-lg bg-primary text-white px-5 py-2 font-semibold" id="refreshLedger">Refresh data</button>
+            </div>
+            <p id="ledgerStatus" role="status" class="text-gray-600 my-3">Checking public accounts…</p>
+            <p class="rounded-lg bg-amber-50 border border-amber-300 text-amber-950 p-4"><strong>Promotion on hold.</strong> The distribution wallet requires independent signer review before outreach. Issuance remains possible. OGC has no guaranteed resale price or cash redemption.</p>
+            <div id="metrics" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6"></div>
+            <h3 class="text-xl font-bold">Published project accounts</h3>
+            <p class="text-sm text-gray-600 my-2">Select an account to inspect it on Stellar. Payment authority uses the medium threshold and individual signer weights. Separate keys do not prove independent custody.</p>
+            <div id="walletRows"></div>
+            <p class="text-sm text-gray-600 mt-5">The total includes trustlines, claimable balances, pools and contracts. Balances outside listed accounts may include related wallets. Offers are orders, not completed trades. Counts stop at 200 per side. Purchases and grants require separate verification.</p>
+            <p class="mt-3"><a class="underline text-primary" href="governance.html">Governance</a> · <a class="underline text-primary" href="liquidity-policy.html">Liquidity policy</a> · <a id="assetSource" class="underline text-primary" href="https://horizon.stellar.org/">Source data</a></p>
+        </section>
+        <script type="module" src="js/ledger-dashboard.js"></script>
+        <h2 class="text-center text-2xl font-bold">Project reporting log</h2>
         <section class="py-12 bg-gray-50">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -93,7 +109,7 @@
                         <p id="accountCount" class="text-3xl font-bold text-primary mt-2">Loading</p>
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6">
-                        <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Last Updated</p>
+                        <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Log updated</p>
                         <p id="updatedAt" class="text-lg font-bold text-gray-900 mt-2">Loading</p>
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6">

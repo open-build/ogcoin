@@ -9,6 +9,7 @@ from stellar_sdk.exceptions import BadRequestError
 
 SOURCE = "GDD6IVZJVY3ZFWJ5T5BCZDURLF64ZTQJDDR5X5A7XEDJYTEC6ISDGWZB"
 APPROVAL = "GAPBRE2R7EQXWA5DXTI2DNPFFL24DXJ7UQ5AL453CV7M3E2V2B64E473"
+GRANT = "GAY2LYDC2YSAQ4VBQTG64LFZZHUB52UP3ACBTWLBWBDFBNH3ZCIWYFQV"
 TREASURY_RECOVERY = "GBBFU6277F7XXRI3IF3J4FUE4YZTE5EO4KDNHAWAFSOGKXT6LJKQHVF5"
 PUBLIC = "https://horizon.stellar.org"
 TEST = "https://horizon-testnet.stellar.org"
@@ -17,6 +18,10 @@ FEE = 1000
 
 
 def policy(account, network, approval, recovery):
+    if network == Network.PUBLIC_NETWORK_PASSPHRASE and (
+        account.account.account_id != SOURCE or approval != APPROVAL or recovery != GRANT
+    ):
+        raise ValueError("Mainnet signer list differs from approved distribution policy")
     if len({account.account.account_id, approval, recovery}) != 3 or not all(
         StrKey.is_valid_ed25519_public_key(k) for k in (approval, recovery)
     ):
@@ -53,12 +58,8 @@ def rehearse():
 
 
 def validate_recovery(key):
-    import json
-    from pathlib import Path
-    log = Path(__file__).resolve().parents[1] / "data/transparency-log.json"
-    reserved = {a["address"] for a in json.loads(log.read_text())["accounts"]}
-    if not StrKey.is_valid_ed25519_public_key(key) or key in reserved | {SOURCE, APPROVAL, TREASURY_RECOVERY}:
-        raise ValueError("Use a new independent distribution recovery public key")
+    if key != GRANT:
+        raise ValueError("Expected the approved grant public key for distribution recovery")
 
 
 def inspect(keys=None):

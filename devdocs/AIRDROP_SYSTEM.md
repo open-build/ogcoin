@@ -104,7 +104,7 @@ python3 establish_trustlines.py
 - Replaced historical issuer-funded airdrops with distribution-only unsigned transactions.
 
 ### Pending
-1. Confirm independent recovery and verify the 2-of-3 policy on-chain.
+1. Recheck the active 2-of-3 policy before every batch (activation ledger 66052389).
 2. Complete launch review before inviting participants.
 3. Verify each approved batch and reconcile inventory with the public log.
 

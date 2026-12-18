@@ -17,7 +17,7 @@ def account(address, balance, sequence=1):
 
 class Controls(unittest.TestCase):
     def setUp(self):
-        self.recovery, self.buyer = [Keypair.random().public_key for _ in range(2)]
+        self.recovery, self.buyer = policy.GRANT, Keypair.random().public_key
         self.source = account(drop.SOURCE, "20")
         self.source.raw_data.update(thresholds=policy.LIMITS.copy(),
             signers=[dict(key=k, weight=1) for k in (drop.SOURCE, policy.APPROVAL, self.recovery)])
@@ -42,7 +42,7 @@ class Controls(unittest.TestCase):
         self.source.raw_data["thresholds"]["low_threshold"] = 1
         with self.assertRaises(ValueError):
             self.batch()
-        for k in (policy.APPROVAL, policy.TREASURY_RECOVERY, drop.SOURCE, drop.ISSUER):
+        for k in (policy.APPROVAL, policy.TREASURY_RECOVERY, drop.SOURCE, drop.ISSUER, self.buyer):
             with self.assertRaises(ValueError):
                 policy.validate_recovery(k)
 
@@ -76,6 +76,12 @@ class Controls(unittest.TestCase):
         self.assertFalse(tx.signatures)
         with self.assertRaises(ValueError):
             burn.prepare(self.server)
+
+    def test_reject_unapproved_mainnet_signer(self):
+        with self.assertRaises(ValueError):
+            policy.policy(self.source, Network.PUBLIC_NETWORK_PASSPHRASE, policy.APPROVAL, self.buyer)
+        with self.assertRaises(ValueError):
+            policy.policy(self.source, Network.PUBLIC_NETWORK_PASSPHRASE, policy.TREASURY_RECOVERY, policy.GRANT)
 
     def test_policy_transaction(self):
         tx = policy.policy(self.source, Network.PUBLIC_NETWORK_PASSPHRASE, policy.APPROVAL, self.recovery)

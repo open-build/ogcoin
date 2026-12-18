@@ -87,7 +87,7 @@
                 <button class="rounded-lg bg-primary text-white px-5 py-2 font-semibold" id="refreshLedger">Refresh data</button>
             </div>
             <p id="ledgerStatus" role="status" class="text-gray-600 my-3">Checking public accounts…</p>
-            <p class="rounded-lg bg-amber-50 border border-amber-300 text-amber-950 p-4"><strong>Promotion on hold.</strong> The distribution wallet requires independent signer review before outreach. Issuance remains possible. OGC has no guaranteed resale price or cash redemption.</p>
+            <p class="rounded-lg bg-amber-50 border border-amber-300 text-amber-950 p-4"><strong>Promotion on hold.</strong> Distribution now requires two signatures. Supply reconciliation and the remaining launch checks are still under review. Issuance remains possible. OGC has no guaranteed resale price or cash redemption.</p>
             <div id="metrics" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6"></div>
             <h3 class="text-xl font-bold">Published project accounts</h3>
             <p class="text-sm text-gray-600 my-2">Select an account to inspect it on Stellar. Payment authority uses the medium threshold and individual signer weights. Separate keys do not prove independent custody.</p>
@@ -99,7 +99,7 @@
         <section id="controls" class="bg-slate-50 border-y mb-10">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                 <h2 class="text-2xl font-bold mb-2">Supply correction and custody</h2>
-                <p class="text-gray-600">Decision record · December 17, 2026. Live balances and signer counts appear above.</p>
+                <p class="text-gray-600">Decision record · December 18, 2026 UTC. Live balances and signer counts appear above.</p>
                 <div class="grid md:grid-cols-3 gap-4 mt-5">
                     <article class="bg-white rounded-xl p-5 border">
                         <h3 class="font-bold text-lg">1.37 OGC correction</h3>
@@ -108,14 +108,14 @@
                     </article>
                     <article class="bg-white rounded-xl p-5 border">
                         <h3 class="font-bold text-lg">Distribution custody</h3>
-                        <p class="font-semibold text-amber-800 my-2">Mainnet change pending</p>
-                        <p>The approved plan requires two of three keys for every action. The distribution master and a new recovery signer will be specific to this account. Only the approval signer will be shared with the treasury.</p>
-                        <a class="inline-block mt-3 underline text-primary" href="https://stellar.expert/explorer/testnet/tx/5e8e4c0e005151ade7031ce6c50124e6d56246e49211203efe9cbee47be9ff24">Testnet rehearsal ↗</a>
+                        <p class="font-semibold text-green-800 my-2">Active on Stellar mainnet</p>
+                        <p>Every action requires two of three signatures. The distribution master, treasury approval signer and grant account each have one vote. No OGC moved.</p>
+                        <a class="inline-block mt-3 underline text-primary" href="https://stellar.expert/explorer/public/tx/636f90b6fc23b5ab5f84c36873c9ac7223fc02b59a06554a4dab3f328229b580">Verify ledger 66052389 ↗</a>
                     </article>
                     <article class="bg-white rounded-xl p-5 border">
                         <h3 class="font-bold text-lg">Future airdrops</h3>
                         <p class="font-semibold text-primary my-2">Automation paused</p>
-                        <p>Approved batches will draw on existing distribution inventory. The tool checks recipient trustlines, available balances and the signing policy before preparing an unsigned batch. Two signatures are required under the new plan.</p>
+                        <p>Approved batches will draw on existing distribution inventory. The tool checks recipient trustlines, available balances and the signing policy before preparing an unsigned batch. The live wallet enforces two signatures.</p>
                     </article>
                 </div>
             </div>

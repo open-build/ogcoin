@@ -96,6 +96,23 @@
             <p class="mt-3"><a class="underline text-primary" href="governance.html">Governance</a> · <a class="underline text-primary" href="liquidity-policy.html">Liquidity policy</a> · <a id="assetSource" class="underline text-primary" href="https://horizon.stellar.org/">Source data</a></p>
         </section>
         <script type="module" src="js/ledger-dashboard.js"></script>
+        <section id="public-review" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+            <div class="border border-gray-200 rounded-2xl bg-white text-gray-900 p-5 sm:p-8">
+                <h2 class="text-2xl font-bold text-green-800">14-day public review · Proposed 1 billion OGC cap</h2>
+                <p class="my-3">December 18, 2026 at 00:51:33 UTC through January 1, 2027 at 00:51:33 UTC.</p>
+                <p><strong>The live issuer remains unlocked.</strong> The deadline cannot trigger a lock. We still need independent review, resolution of concerns, fresh checks and explicit approval.</p>
+                <h3 class="mt-5 text-lg font-bold">Assistant findings · Internal review</h3>
+                <p class="my-2">The Assistant found 999,999,500 OGC across six accounts plus 500 awaiting collection. It recommended peer review before signing. One wallet holds 999,989,999 OGC. A cap would still allow sales from that balance.</p>
+                <p>Check who controls both keys, continued ownership of the website domain and whether any payment or contract needs the issuer. The balance check covers one point in time. Permissions and balances can change.</p>
+                <p class="my-2"><strong>Two corrections to the Assistant’s explanation</strong> — all three approval thresholds would become two. With both signing powers removed, assume nobody can restore access, including outside support.</p>
+                <p>A second test on a separate network rejected both new issuance and attempts to restore access. A transfer, a claimable payment and a return to the issuer succeeded.</p>
+                <div class="flex flex-wrap gap-4 mt-5 text-green-800 underline font-semibold">
+                    <a href="https://github.com/open-build/ogcoin/issues/3">Read or comment on GitHub #3</a>
+                    <a href="data/assistant-cap-review.json">Review evidence</a>
+                    <a href="https://stellar.expert/explorer/testnet/tx/de8df7a3caacd3de37cc1e732ecb91ad67e1e8f3caad9357424ff4eab242994d">Second test lock</a>
+                </div>
+            </div>
+        </section>
         <section id="supply-cap" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
             <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-8">
                 <p class="uppercase text-sm tracking-widest font-semibold text-sky-200">Proposed permanent ceiling</p>

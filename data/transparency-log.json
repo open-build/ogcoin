@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated_at": "2026-12-18T00:44:05Z",
+  "updated_at": "2026-12-18T00:51:33Z",
   "network": {
     "name": "Stellar Public Network",
     "passphrase": "Public Global Stellar Network ; September 2015"
@@ -602,6 +602,24 @@
       "transaction_hash": null,
       "links": [
         "https://www.opengreencoin.com/data/cap-preflight.json"
+      ]
+    },
+    {
+      "id": "2026-12-18-public-cap-review",
+      "date": "2026-12-18",
+      "category": "policy",
+      "status": "pending_review",
+      "title": "Assistant findings and 14-day public review",
+      "summary": "Public comments through January 1, 2027 at 00:51:33 UTC. Internal review only. No automatic lock or approval.",
+      "account_role": "issuer",
+      "account": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "ledger": null,
+      "transaction_hash": null,
+      "links": [
+        "https://github.com/open-build/ogcoin/issues/3",
+        "https://www.opengreencoin.com/data/assistant-cap-review.json"
       ]
     }
   ],

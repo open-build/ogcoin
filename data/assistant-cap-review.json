@@ -1,0 +1,62 @@
+{
+  "internal_review": true,
+  "model": "qwen3.5-9b-64k:latest",
+  "revision": "496672ef8eff851d595f10e8abe6ffeed832879f",
+  "issue": "https://github.com/open-build/ogcoin/issues/3",
+  "opens": "2026-12-18T00:51:33Z",
+  "ends": "2027-01-01T00:51:33Z",
+  "mainnet_observations": {
+    "ledger": 66052725,
+    "as_of": "2026-12-18T00:49:26Z",
+    "issuer": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+    "signers": [
+      {
+        "weight": 1,
+        "key": "GBZAC66WWHFU2FEOG5KECSEVR6EJO7BYK63UGB52SENDN4JEJTJEVK5L",
+        "type": "ed25519_public_key"
+      },
+      {
+        "weight": 1,
+        "key": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+        "type": "ed25519_public_key"
+      }
+    ],
+    "thresholds": {
+      "low_threshold": 1,
+      "med_threshold": 2,
+      "high_threshold": 2
+    },
+    "flags": {
+      "auth_required": false,
+      "auth_revocable": false,
+      "auth_immutable": false,
+      "auth_clawback_enabled": false
+    },
+    "domain": "www.opengreencoin.com",
+    "subentries": 1,
+    "issuer_orders": 0,
+    "offers": 1,
+    "bids": 0,
+    "holders": 6,
+    "trustlines": "999999500.0000000",
+    "claims": "500.0000000",
+    "pools_and_contracts": "0E-7",
+    "largest": "999989999.0000000",
+    "total": "1000000000.0000000"
+  },
+  "separate_testnet_run": {
+    "test_issuer": "GARWTOEAO26TFAW4SGQRDTWEBFKYXIPES4C5AJLEHODXACLWBHDEVVO7",
+    "setup": "580296db2884caf0f144a6458294dd7d1e4ae16756f4547737cde667d9d6bc18",
+    "lock": "de8df7a3caacd3de37cc1e732ecb91ad67e1e8f3caad9357424ff4eab242994d",
+    "issue_minimum": "tx_bad_auth",
+    "restore": "tx_bad_auth",
+    "delivery": "533a7dbe86575e0ee46f8878c8f173b0ef9baa3f642b35602404266d381d9aaa",
+    "return_one": "d6a594e2dc1c5dd4eeeaa510a86e9b1a5022e3e388ffdeddc4dd7b44ab1c07ad"
+  },
+  "summary": "Assistant considered the lock design sound subject to peer review. It flagged key control, domain ownership, downstream dependencies, disabled clawback and changes before signing.",
+  "corrections": [
+    "Current thresholds 1/2/2 become 2/2/2.",
+    "Do not rely on outside intervention or clawback to restore signing. Treat this as permanent."
+  ],
+  "limitations": "Internal analysis of public code and sequential Horizon reads, not an atomic snapshot or outside audit. Contract administration, pending authorizations and exact final transaction require separate verification. No approval granted."
+}

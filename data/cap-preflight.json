@@ -1,0 +1,15 @@
+{
+  "ledger": 66052651,
+  "closed_at": "2026-12-18T00:43:15Z",
+  "issuer": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+  "domain": "www.opengreencoin.com",
+  "metadata_sha256": "66a5a1578c001761122cda131cef25178f285e8d9cc46ce6a6619aef9ae4e09c",
+  "outstanding_ogc": "1000000000.0000000",
+  "issuer_xlm": "2.9995800",
+  "contract": "CDIKKP26BMBDYG4VNT5IP3IKGSE6Z5LNISC2VVL3O333LWAEZOVLNJTT",
+  "simulated_creation_only": {
+    "https://mainnet.sorobanrpc.com": 66052652,
+    "https://soroban-rpc.mainnet.stellar.gateway.fm": 66052652
+  },
+  "mainnet_locked": false
+}

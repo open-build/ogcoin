@@ -93,7 +93,7 @@
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6">
                         <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Supply Claims</p>
-                        <p class="text-2xl font-bold text-orange-700 mt-2">Conservative</p>
+                        <p class="text-2xl font-bold text-orange-700 mt-2">No new issuance</p>
                         <p class="text-sm text-gray-600 mt-3">Open Build will not make fixed-supply claims while issuer authority remains active and policy hardening is pending.</p>
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6">
@@ -165,11 +165,13 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <div class="bg-white border border-gray-200 rounded-lg p-6">
-                        <h2 class="text-2xl font-bold mb-3">Issuer and Supply Policy</h2>
+                        <h2 id="supply-policy" class="text-2xl font-bold mb-3">Issuer and Supply Policy</h2>
                         <ul class="space-y-3 text-gray-700">
                             <li>The issuer account should not be used for routine payments, grants, payroll, airdrops, liquidity, or experiments.</li>
-                            <li>No additional OGC should be issued without a public proposal, approval by project leadership, a waiting period of at least seven days, and a post-transaction ledger record.</li>
-                            <li>No public fixed-supply claim should be made until issuer authority is either locked, multisig-controlled, or governed by a stronger signed policy.</li>
+                            <li>Effective December 18, 2026 UTC, new issuance is prohibited. Rewards, airdrops and grants must use existing inventory. Do not issue through a contract, delegate minting authority or create issuer sell offers.</li>
+                            <li>One billion OGC is the proposed maximum. The issuer remains technically capable of issuing until the permanent lock is approved, executed and independently verified.</li>
+                            <li>The proposed lock removes all issuer signing power, permanently freezes its domain setting and authorization flags, and leaves remaining XLM inaccessible. Future burns reduce the amount outstanding. Distribution, treasury and holder accounts keep their own permissions.</li>
+                            <li><a class="underline text-primary" href="transparency.html#supply-cap">See testnet results and the current mainnet status.</a></li>
                             <li>Any issuer configuration change should be documented with purpose, transaction hash, date, signer, and expected user impact.</li>
                         </ul>
                     </div>

@@ -1,0 +1,76 @@
+{
+  "asset_contract_admin": "GCSK7XKKT34V2ACTM2R2IKXO62JW2QRI2IKE3DUQRA22MWS7YN6LGGN5",
+  "contract": "CBFTY4S7UONLYEZ43MF3RDEMIJKTE3IP7HLSN3WZKFSDTB2KKWFXSYLC",
+  "events": {
+    "classic_issue": {
+      "attempt_hash": "d8b6f658d51ffa1bb4fcce4a3908b4b3967a18795c47771e2aaf5b8174d21412",
+      "rejected": "tx_bad_auth"
+    },
+    "contract_mint": {
+      "attempt_hash": "db8e54373370c27b60d0f7fc045f2c050230809f01861301fee0d81bd40d99cd",
+      "rejected": "tx_bad_auth"
+    },
+    "deploy_asset_contract": {
+      "hash": "6851a9820aa0b79164956aabae317497b93d82a5a6130720c843955f0c5d617c",
+      "ledger": 6306174
+    },
+    "issue_and_configure": {
+      "hash": "dfa1f0f1faa84cedff091357dba9612e69258c0c0062f834c2a50340a4d698cc",
+      "ledger": 6306173
+    },
+    "lock": {
+      "hash": "71cb3f685f77b5a6f378708ac03f91c207de6983dac255387aec0020667535d7",
+      "ledger": 6306177
+    },
+    "new_trustlines": {
+      "hash": "b265ebb7c206afeb94a3ce6c1fb00c230c34e2e1e3cef7f8507357578229bf07",
+      "ledger": 6306179
+    },
+    "protect_distribution": {
+      "hash": "a5fe75399fdba4140bbca581f20b0595c2f99e7fd3f99db461f3d1bc1878aee6",
+      "ledger": 6306176
+    },
+    "purchase": {
+      "hash": "88c14b158af911ceafebf0d5d563447f0e3e3180d14de1e6db8acb084a24f9a2",
+      "ledger": 6306181
+    },
+    "refund": {
+      "hash": "55e5089c0fb311996c71284213a6a2c6ad1ff1eb0ac025b349968fa38e62ec0e",
+      "ledger": 6306182
+    },
+    "restore_keys": {
+      "attempt_hash": "bf42a836a3fe630923300e753af42b16af18bff81cc91a0bb6c737c4e18b4972",
+      "rejected": "tx_bad_auth"
+    },
+    "reward": {
+      "hash": "849fbcb9232f4c40dd1824476e0bbe80fd091fb8ca527ccf8087e983219762e2",
+      "ledger": 6306180
+    }
+  },
+  "final_balances": {
+    "buyer": "10.0000000",
+    "distribution": "999999990.0000000",
+    "merchant": "0.0000000",
+    "treasury": "0.0000000"
+  },
+  "issuer": "GCSK7XKKT34V2ACTM2R2IKXO62JW2QRI2IKE3DUQRA22MWS7YN6LGGN5",
+  "locked_signers": [
+    {
+      "key": "GCSK7XKKT34V2ACTM2R2IKXO62JW2QRI2IKE3DUQRA22MWS7YN6LGGN5",
+      "type": "ed25519_public_key",
+      "weight": 0
+    }
+  ],
+  "locked_thresholds": {
+    "high_threshold": 2,
+    "low_threshold": 2,
+    "med_threshold": 2
+  },
+  "network": "testnet",
+  "purchase_balances": {
+    "buyer": "0.0000000",
+    "distribution": "999999990.0000000",
+    "merchant": "9.5000000",
+    "treasury": "0.5000000"
+  }
+}

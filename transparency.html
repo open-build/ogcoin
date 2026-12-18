@@ -87,7 +87,7 @@
                 <button class="rounded-lg bg-primary text-white px-5 py-2 font-semibold" id="refreshLedger">Refresh data</button>
             </div>
             <p id="ledgerStatus" role="status" class="text-gray-600 my-3">Checking public accounts…</p>
-            <p class="rounded-lg bg-amber-50 border border-amber-300 text-amber-950 p-4"><strong>Promotion on hold.</strong> Distribution now requires two signatures. The supply correction is complete. Other launch checks remain open. Issuance remains possible. OGC has no guaranteed resale price or cash redemption.</p>
+            <p class="rounded-lg bg-amber-50 border border-amber-300 text-amber-950 p-4"><strong>Promotion on hold.</strong> Distribution now requires two signatures. The supply correction is complete. Other launch checks remain open. New issuance is prohibited by policy. The live issuer still has signing authority. OGC has no guaranteed resale price or cash redemption.</p>
             <div id="metrics" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6"></div>
             <h3 class="text-xl font-bold">Published project accounts</h3>
             <p class="text-sm text-gray-600 my-2">Select an account to inspect it on Stellar. Payment authority uses the medium threshold and individual signer weights. Separate keys do not prove independent custody.</p>
@@ -96,6 +96,33 @@
             <p class="mt-3"><a class="underline text-primary" href="governance.html">Governance</a> · <a class="underline text-primary" href="liquidity-policy.html">Liquidity policy</a> · <a id="assetSource" class="underline text-primary" href="https://horizon.stellar.org/">Source data</a></p>
         </section>
         <script type="module" src="js/ledger-dashboard.js"></script>
+        <section id="supply-cap" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+            <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-8">
+                <p class="uppercase text-sm tracking-widest font-semibold text-sky-200">Proposed permanent ceiling</p>
+                <h2 class="text-2xl sm:text-4xl font-bold my-3">1,000,000,000 OGC</h2>
+                <p class="text-slate-200 max-w-3xl">We have stopped new issuance by policy. We tested the permanent lock on a separate network. The live issuer remains unlocked pending independent review and final approval.</p>
+                <div class="grid md:grid-cols-2 mt-6 gap-4">
+                    <article class="bg-white text-gray-900 rounded-xl p-5">
+                        <h3 class="text-lg font-bold text-green-800">Testnet · Lock verified</h3>
+                        <p class="my-3">After the lock, Stellar rejected new issuance, a contract mint and an attempt to restore the keys. A new wallet received 10 test OGC. The seller received 9.5 and the treasury received 0.5. Both amounts were refunded.</p>
+                        <div class="flex flex-wrap gap-4 text-primary underline font-semibold">
+                            <a href="https://stellar.expert/explorer/testnet/tx/71cb3f685f77b5a6f378708ac03f91c207de6983dac255387aec0020667535d7">Test lock</a>
+                            <a href="https://stellar.expert/explorer/testnet/tx/88c14b158af911ceafebf0d5d563447f0e3e3180d14de1e6db8acb084a24f9a2">Purchase</a>
+                            <a href="https://stellar.expert/explorer/testnet/tx/55e5089c0fb311996c71284213a6a2c6ad1ff1eb0ac025b349968fa38e62ec0e">Refund</a>
+                            <a href="data/cap-rehearsal.json">All test results</a>
+                        </div>
+                    </article>
+                    <article class="bg-white text-gray-900 rounded-xl p-5">
+                        <h3 class="text-lg font-bold text-amber-800">Mainnet · Review pending</h3>
+                        <p class="my-3">On December 18, 2026 UTC, we verified one billion outstanding OGC, including 500 claimable. The proposed lock would permanently disable issuer signing. Future burns would reduce supply and could never be replaced.</p>
+                        <div class="flex flex-wrap gap-4 text-primary underline font-semibold">
+                            <a href="data/cap-preflight.json">Mainnet checks</a>
+                            <a href="governance.html#supply-policy">Supply policy</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
         <section id="controls" class="bg-slate-50 border-y mb-10">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                 <h2 class="text-2xl font-bold mb-2">Supply correction and custody</h2>

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated_at": "2026-12-18T00:34:52Z",
+  "updated_at": "2026-12-18T00:44:05Z",
   "network": {
     "name": "Stellar Public Network",
     "passphrase": "Public Global Stellar Network ; September 2015"
@@ -17,7 +17,7 @@
       "role": "issuer",
       "address": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
       "status": "active",
-      "policy": "Cold account for issuer configuration and governance actions only."
+      "policy": "No new issuance. Permanent signing lock pending independent review and final approval."
     },
     {
       "role": "issuer_signer",
@@ -549,6 +549,59 @@
       "links": [
         "https://stellar.expert/explorer/public/tx/31d377209504650e6734125d938595d03dce3e025011033f8eb73b82751e0137",
         "https://horizon.stellar.org/transactions/31d377209504650e6734125d938595d03dce3e025011033f8eb73b82751e0137/operations"
+      ]
+    },
+    {
+      "id": "2026-12-18-no-issuance",
+      "date": "2026-12-18",
+      "category": "policy",
+      "status": "published",
+      "title": "No new issuance policy",
+      "summary": "The proposed permanent ceiling is one billion OGC. Use existing inventory only. The live issuer remains unlocked.",
+      "account_role": "issuer",
+      "account": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "ledger": null,
+      "transaction_hash": null,
+      "links": [
+        "https://www.opengreencoin.com/governance.html#supply-policy"
+      ]
+    },
+    {
+      "id": "2026-12-18-cap-testnet",
+      "date": "2026-12-18",
+      "category": "policy",
+      "status": "published",
+      "title": "Permanent lock tested on Stellar testnet",
+      "summary": "Disposable test accounts rejected further issuance and key restoration. Rewards, a split purchase and a refund succeeded. No mainnet lock was submitted.",
+      "account_role": "issuer",
+      "account": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "ledger": null,
+      "transaction_hash": null,
+      "links": [
+        "https://stellar.expert/explorer/testnet/tx/71cb3f685f77b5a6f378708ac03f91c207de6983dac255387aec0020667535d7",
+        "https://stellar.expert/explorer/testnet/tx/88c14b158af911ceafebf0d5d563447f0e3e3180d14de1e6db8acb084a24f9a2",
+        "https://stellar.expert/explorer/testnet/tx/55e5089c0fb311996c71284213a6a2c6ad1ff1eb0ac025b349968fa38e62ec0e"
+      ]
+    },
+    {
+      "id": "2026-12-18-cap-review",
+      "date": "2026-12-18",
+      "category": "policy",
+      "status": "pending_review",
+      "title": "Mainnet lock awaits independent review",
+      "summary": "Supply and issuer configuration checked at ledger 66052651. No live asset contract instance was found. Repeat checks before any final decision.",
+      "account_role": "issuer",
+      "account": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "ledger": null,
+      "transaction_hash": null,
+      "links": [
+        "https://www.opengreencoin.com/data/cap-preflight.json"
       ]
     }
   ],

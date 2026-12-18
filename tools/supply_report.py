@@ -40,11 +40,20 @@ def main() -> None:
         else:
             organizational += balance
         accounts.append({"role": role, "address": account["account_id"], "balance_ogc": f"{balance:.7f}"})
+    assets = fetch_json("/assets", {"asset_code":"OGC", "asset_issuer":ISSUER})
+    asset, = assets["_embedded"]["records"]
+    trust = sum(Decimal(value) for value in asset["balances"].values())
+    if trust != organizational + non_organizational or len(accounts) >= 200:
+        raise ValueError("Account listing incomplete or ledger changed. Reconcile before reporting.")
+    other = {k: Decimal(asset[k]) for k in (
+        "claimable_balances_amount", "liquidity_pools_amount", "contracts_amount")}
     report = {
         "network": "Stellar Public Network",
         "asset": f"OGC:{ISSUER}",
-        "authorized_trustlines": len(accounts),
-        "outstanding_supply_ogc": f"{organizational + non_organizational:.7f}",
+        "authorized_trustlines": asset["accounts"]["authorized"],
+        "trustline_balance_ogc": f"{trust:.7f}",
+        **{k: f"{v:.7f}" for k,v in other.items()},
+        "outstanding_supply_ogc": f"{trust + sum(other.values()):.7f}",
         "organizational_balances_ogc": f"{organizational:.7f}",
         "non_organizational_balances_ogc": f"{non_organizational:.7f}",
         "accounts": sorted(accounts, key=lambda item: item["role"]),

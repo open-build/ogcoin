@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated_at": "2026-07-31T15:44:27Z",
+  "updated_at": "2026-12-18T00:15:17Z",
   "network": {
     "name": "Stellar Public Network",
     "passphrase": "Public Global Stellar Network ; September 2015"
@@ -446,6 +446,74 @@
       "links": [
         "https://stellar.expert/explorer/public/tx/229f10d13cc9cc19b11449e1614d222772cc5f86274f117ef9a3a301c2d99378",
         "https://stellar.expert/explorer/public/tx/453a25710d8e751f211d28173b68dbbc17eff767a01a922816749e2066ab62ab"
+      ]
+    },
+    {
+      "id": "2025-10-29-issuer-airdrop",
+      "date": "2025-10-29",
+      "category": "distribution",
+      "status": "confirmed_on_chain",
+      "title": "Historical issuer-funded airdrop",
+      "summary": "One successful issuer payment increased supply by 1.37 OGC. The next three attempts failed for missing trustlines. Reconciled December 17, 2026.",
+      "account_role": "issuer",
+      "account": "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57",
+      "amount_ogc": "1.37",
+      "counter_asset": null,
+      "transaction_hash": "8175311c5bef6ef22d19fb5591c6a3747277cee15766744aa01b0215aac2fe6b",
+      "ledger": 59606733,
+      "links": [
+        "https://stellar.expert/explorer/public/tx/8175311c5bef6ef22d19fb5591c6a3747277cee15766744aa01b0215aac2fe6b"
+      ]
+    },
+    {
+      "id": "2026-12-17-correction",
+      "date": "2026-12-17",
+      "category": "governance",
+      "status": "pending_review",
+      "title": "Return 1.37 OGC to the issuer",
+      "summary": "Proposed supply correction from the original recipient. No confirmed burn recorded. Target outstanding balance is one billion OGC.",
+      "account_role": "issuer_signer",
+      "account": "GBZAC66WWHFU2FEOG5KECSEVR6EJO7BYK63UGB52SENDN4JEJTJEVK5L",
+      "amount_ogc": "1.37",
+      "counter_asset": null,
+      "transaction_hash": null,
+      "ledger": null,
+      "links": [
+        "https://www.opengreencoin.com/transparency.html#controls"
+      ]
+    },
+    {
+      "id": "2026-12-17-hybrid",
+      "date": "2026-12-17",
+      "category": "governance",
+      "status": "approved",
+      "title": "Distribution custody plan approved",
+      "summary": "Keep the distribution master, reuse the treasury approval signer and add a separate recovery signer. Require two signatures at every threshold. Mainnet activation pending.",
+      "account_role": "distribution",
+      "account": "GDD6IVZJVY3ZFWJ5T5BCZDURLF64ZTQJDDR5X5A7XEDJYTEC6ISDGWZB",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "transaction_hash": null,
+      "ledger": null,
+      "links": [
+        "https://www.opengreencoin.com/transparency.html#controls"
+      ]
+    },
+    {
+      "id": "2026-12-17-inventory",
+      "date": "2026-12-17",
+      "category": "policy",
+      "status": "published",
+      "title": "Distribution-only airdrop builder",
+      "summary": "The builder creates unsigned transactions against existing inventory. Automated confirmation removed. No new airdrop sent.",
+      "account_role": "distribution",
+      "account": "GDD6IVZJVY3ZFWJ5T5BCZDURLF64ZTQJDDR5X5A7XEDJYTEC6ISDGWZB",
+      "amount_ogc": "0",
+      "counter_asset": null,
+      "transaction_hash": null,
+      "ledger": null,
+      "links": [
+        "https://www.opengreencoin.com/transparency.html#controls"
       ]
     }
   ],

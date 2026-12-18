@@ -96,6 +96,30 @@
             <p class="mt-3"><a class="underline text-primary" href="governance.html">Governance</a> · <a class="underline text-primary" href="liquidity-policy.html">Liquidity policy</a> · <a id="assetSource" class="underline text-primary" href="https://horizon.stellar.org/">Source data</a></p>
         </section>
         <script type="module" src="js/ledger-dashboard.js"></script>
+        <section id="controls" class="bg-slate-50 border-y mb-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <h2 class="text-2xl font-bold mb-2">Supply correction and custody</h2>
+                <p class="text-gray-600">Decision record · December 17, 2026. Live balances and signer counts appear above.</p>
+                <div class="grid md:grid-cols-3 gap-4 mt-5">
+                    <article class="bg-white rounded-xl p-5 border">
+                        <h3 class="font-bold text-lg">1.37 OGC correction</h3>
+                        <p class="font-semibold text-amber-800 my-2">Burn pending verification</p>
+                        <p>An <a class="underline text-primary" href="https://stellar.expert/explorer/public/tx/8175311c5bef6ef22d19fb5591c6a3747277cee15766744aa01b0215aac2fe6b">issuer payment on October 29, 2025</a> added 1.37 OGC. Including 500 claimable OGC, outstanding supply reached 1,000,000,001.37. Returning 1.37 to the issuer would bring it to one billion. Issuance would still be possible.</p>
+                    </article>
+                    <article class="bg-white rounded-xl p-5 border">
+                        <h3 class="font-bold text-lg">Distribution custody</h3>
+                        <p class="font-semibold text-amber-800 my-2">Mainnet change pending</p>
+                        <p>The approved plan requires two of three keys for every action. The distribution master and a new recovery signer will be specific to this account. Only the approval signer will be shared with the treasury.</p>
+                        <a class="inline-block mt-3 underline text-primary" href="https://stellar.expert/explorer/testnet/tx/5e8e4c0e005151ade7031ce6c50124e6d56246e49211203efe9cbee47be9ff24">Testnet rehearsal ↗</a>
+                    </article>
+                    <article class="bg-white rounded-xl p-5 border">
+                        <h3 class="font-bold text-lg">Future airdrops</h3>
+                        <p class="font-semibold text-primary my-2">Automation paused</p>
+                        <p>Approved batches will draw on existing distribution inventory. The tool checks recipient trustlines, available balances and the signing policy before preparing an unsigned batch. Two signatures are required under the new plan.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
         <h2 class="text-center text-2xl font-bold">Project reporting log</h2>
         <section class="py-12 bg-gray-50">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

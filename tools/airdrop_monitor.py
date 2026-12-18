@@ -93,49 +93,10 @@ def process_new_submissions():
     return False
 
 def run_airdrop():
-    """Execute airdrop for approved recipients."""
-    log_message("Checking for approved recipients...")
-    
-    # Check if there are recipients ready for airdrop
-    try:
-        with open('airdrop_recipients.txt', 'r') as f:
-            recipients = [line.strip() for line in f if line.strip()]
-            
-        if not recipients:
-            log_message("No recipients found for airdrop")
-            return False
-            
-        log_message(f"Found {len(recipients)} recipients for airdrop")
-        
-        # Run airdrop (with confirmation bypass)
-        command = "echo 'yes' | python3 airdrop_distribution.py"
-        success, output = run_command(command, "Executing airdrop distribution")
-        
-        if success:
-            # Parse results
-            successful = 0
-            failed = 0
-            
-            for line in output.split('\n'):
-                if "Successful:" in line:
-                    successful = int(line.split(':')[1].strip())
-                elif "Failed:" in line:
-                    failed = int(line.split(':')[1].strip())
-            
-            log_message(f"Airdrop complete: {successful} successful, {failed} failed")
-            
-            # Send notification
-            message = f"🪂 *Airdrop Complete*\n\n✅ Successful: {successful}\n❌ Failed: {failed}"
-            send_telegram_notification(message)
-            
-            return successful > 0
-        
-    except FileNotFoundError:
-        log_message("airdrop_recipients.txt not found")
-    except Exception as e:
-        log_message(f"Error in airdrop execution: {e}", "ERROR")
-    
+    """Automation stops before handling signed payments."""
+    log_message("Review opt-in recipients manually. Use airdrop_distribution.py for unsigned distribution batches.")
     return False
+
 
 def generate_daily_report():
     """Generate and send daily activity report."""

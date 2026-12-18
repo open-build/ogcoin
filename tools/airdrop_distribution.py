@@ -1,167 +1,79 @@
 #!/usr/bin/env python3
-"""
-OGC Airdrop Distribution
-Sends initial OGC tokens to early adopters to bootstrap the ecosystem.
-"""
-
-import os
-import time
-import random
+"""Build one atomic, unsigned distribution batch. No signing or submission."""
+import argparse
+import json
+import re
 from decimal import Decimal
-from stellar_sdk import Keypair, Server, TransactionBuilder, Network, Asset
-from config import Config
+from pathlib import Path
 
-def load_recipients(file_path):
-    """Load recipient addresses from file."""
-    recipients = []
-    try:
-        with open(file_path, 'r') as f:
-            for line in f:
-                address = line.strip()
-                if address and address.startswith('G'):
-                    recipients.append(address)
-        return recipients
-    except FileNotFoundError:
-        print(f"❌ Recipients file not found: {file_path}")
-        return []
+from stellar_sdk import Asset, Network, Server, StrKey, TransactionBuilder
+from distribution_policy import SOURCE, PUBLIC, LIMITS, FEE, APPROVAL, validate_recovery
 
-def send_airdrop():
-    """Send OGC tokens to airdrop recipients with rate limiting."""
-    print("🪂 OGC AIRDROP DISTRIBUTION")
-    print("=" * 40)
-    
-    # Load configuration
-    config = Config()
-    
-    # Connect to network
-    server = Server(config.HORIZON_URL)
-    print(f"🌍 Network: {config.STELLAR_NETWORK.upper()}")
-    print(f"🔗 Connected to: {config.HORIZON_URL}")
-    
-    # Load issuer account
-    issuer_keypair = Keypair.from_secret(config.ISSUER_SECRET_KEY)
-    print(f"💰 Issuer: {issuer_keypair.public_key}")
-    
-    # Load recipients
-    recipients = load_recipients('airdrop_recipients.txt')
-    if not recipients:
-        print("❌ No recipients found!")
+ISSUER = "GDSIFZE6L35WW2VMI2GDEA44HO34QNAAXTC473ZQDQZEUM2HGCC6GY57"
+OGC = Asset("OGC", ISSUER)
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def available(account, receiving=False):
+    for line in account["balances"]:
+        if line.get("asset_code") == "OGC" and line.get("asset_issuer") == ISSUER and line["is_authorized"]:
+            balance = Decimal(line["balance"])
+            if receiving:
+                return Decimal(line["limit"]) - balance - Decimal(line["buying_liabilities"])
+            return balance - Decimal(line["selling_liabilities"])
+    raise ValueError("Missing authorized OGC trustline")
+
+
+def validate_batch(addresses, amount):
+    if not re.fullmatch(r"[1-3](?:\.\d{1,7})?", amount) or Decimal(amount) > 3:
+        raise ValueError("Choose a fixed 1–3 OGC amount with at most seven decimals")
+    if not 1 <= len(addresses) <= 25 or len(set(addresses)) != len(addresses):
+        raise ValueError("Supply 1–25 unique approved recipients")
+    reserved = {a["address"] for a in json.loads((ROOT/"data/transparency-log.json").read_text())["accounts"]}
+    for address in addresses:
+        if not StrKey.is_valid_ed25519_public_key(address) or address in reserved or address in {ISSUER, SOURCE, APPROVAL}:
+            raise ValueError("Invalid recipient or reserved project account")
+
+
+def build(server, addresses, amount, recovery):
+    validate_batch(addresses, amount)
+    validate_recovery(recovery)
+    if recovery in addresses:
+        raise ValueError("Recovery signer cannot receive this batch")
+    source = server.load_account(SOURCE)
+    data = source.raw_data
+    expected = {SOURCE: 1, APPROVAL: 1, recovery: 1}
+    if (source.account.account_id != SOURCE or data["thresholds"] != LIMITS
+            or {s["key"]: s["weight"] for s in data["signers"]} != expected):
+        raise ValueError("Distribution 2-of-3 policy not verified. No airdrop built.")
+    if available(data) < Decimal(amount)*len(addresses):
+        raise ValueError("Insufficient distribution inventory")
+    tx = TransactionBuilder(source, Network.PUBLIC_NETWORK_PASSPHRASE, base_fee=FEE)
+    for address in addresses:
+        if available(server.load_account(address).raw_data, receiving=True) < Decimal(amount):
+            raise ValueError("Recipient trustline has insufficient capacity")
+        tx.append_payment_op(address, OGC, amount)
+    return tx.set_timeout(600).build()
+
+
+def main(*, preview=False):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--recipients", type=Path, required=True, help="Private opt-in G addresses, one per line")
+    parser.add_argument("--amount", required=True, help="Fixed amount per recipient")
+    parser.set_defaults(recovery=None)
+    if not preview:
+        parser.add_argument("--recovery", help="Confirmed distribution recovery public key. Omit for offline preview.")
+    args = parser.parse_args()
+    rows = [line.strip() for line in args.recipients.read_text().splitlines() if line.strip()]
+    validate_batch(rows, args.amount)
+    print(f"From {SOURCE} to {len(rows)} accounts, total {Decimal(args.amount)*len(rows)} OGC")
+    if not args.recovery:
+        print("Offline preview only. No trustlines checked or transaction created.")
         return
-    
-    print(f"👥 Recipients: {len(recipients)}")
-    
-    # Define OGC asset
-    ogc_asset = Asset(config.TOKEN_CODE, issuer_keypair.public_key)
-    
-    # Airdrop parameters
-    min_amount = "1"  # Minimum 1 OGC
-    max_amount = "3"  # Maximum 3 OGC
-    chunk_size = 5    # Process 5 recipients at a time
-    chunk_delay = 10  # Wait 10 seconds between chunks
-    tx_delay = 2      # Wait 2 seconds between individual transactions
-    
-    print(f"🎯 Airdrop Amount: {min_amount}-{max_amount} OGC per recipient")
-    print(f"⏱️  Rate Limiting: {chunk_size} tx/chunk, {chunk_delay}s between chunks")
-    
-    # Calculate chunks
-    chunks = [recipients[i:i + chunk_size] for i in range(0, len(recipients), chunk_size)]
-    total_time_estimate = len(chunks) * chunk_delay + len(recipients) * tx_delay
-    
-    # Confirmation
-    print(f"\n📋 AIRDROP SUMMARY:")
-    print(f"   • Recipients: {len(recipients)}")
-    print(f"   • Amount Range: {min_amount}-{max_amount} OGC each")
-    print(f"   • Estimated Total: {len(recipients) * 2} OGC (average)")
-    print(f"   • Processing Chunks: {len(chunks)} chunks of {chunk_size}")
-    print(f"   • Estimated Time: {total_time_estimate//60}m {total_time_estimate%60}s")
-    print(f"   • Asset: {config.TOKEN_CODE}")
-    
-    confirm = input("\n🚀 Proceed with airdrop? (yes/no): ").strip().lower()
-    if confirm != 'yes':
-        print("❌ Airdrop cancelled")
-        return
-    
-    print(f"\n🚀 Starting airdrop with rate limiting...")
-    
-    successful = 0
-    failed = 0
-    total_processed = 0
-    
-    for chunk_num, chunk in enumerate(chunks, 1):
-        print(f"\n📦 Processing Chunk {chunk_num}/{len(chunks)} ({len(chunk)} recipients)")
-        
-        for i, recipient in enumerate(chunk, 1):
-            total_processed += 1
-            try:
-                # Random amount between min and max
-                amount = str(random.uniform(float(min_amount), float(max_amount)))
-                amount = f"{float(amount):.2f}"  # Round to 2 decimal places
-                
-                print(f"[{total_processed}/{len(recipients)}] 🎁 Sending {amount} OGC to {recipient[:8]}...")
-                
-                # First check if recipient account exists
-                try:
-                    recipient_account = server.load_account(recipient)
-                    print(f"   ✅ Account exists and is active")
-                except Exception as e:
-                    print(f"   ⚠️  Account not found or inactive: {str(e)}")
-                    failed += 1
-                    continue
-                
-                # Load issuer account for current transaction
-                issuer_account = server.load_account(issuer_keypair.public_key)
-                
-                # Build transaction
-                transaction = (
-                    TransactionBuilder(
-                        source_account=issuer_account,
-                        network_passphrase=config.NETWORK_PASSPHRASE,
-                        base_fee=100
-                    )
-                    .append_payment_op(
-                        destination=recipient,
-                        asset=ogc_asset,
-                        amount=amount
-                    )
-                    .set_timeout(30)
-                    .build()
-                )
-                
-                # Sign and submit
-                transaction.sign(issuer_keypair)
-                response = server.submit_transaction(transaction)
-                
-                print(f"   ✅ Success! Hash: {response['hash'][:16]}...")
-                successful += 1
-                
-                # Delay between individual transactions
-                if i < len(chunk):  # Don't delay after last item in chunk
-                    time.sleep(tx_delay)
-                
-            except Exception as e:
-                error_msg = str(e)
-                if "no trustline" in error_msg.lower() or "trustline" in error_msg.lower():
-                    print(f"   ⚠️  Account needs to establish OGC trustline first: {recipient[:8]}...")
-                else:
-                    print(f"   ❌ Failed: {error_msg}")
-                failed += 1
-                continue
-        
-        # Delay between chunks (except after the last chunk)
-        if chunk_num < len(chunks):
-            print(f"⏳ Waiting {chunk_delay}s before next chunk to respect rate limits...")
-            time.sleep(chunk_delay)
-    
-    print(f"\n🎉 AIRDROP COMPLETE!")
-    print(f"   ✅ Successful: {successful}")
-    print(f"   ❌ Failed: {failed}")
-    print(f"   📊 Success Rate: {(successful/(successful+failed)*100):.1f}%")
-    
-    if successful > 0:
-        estimated_distributed = successful * 2  # Average amount
-        print(f"\n🌟 Successfully distributed ~{estimated_distributed} OGC to {successful} early adopters!")
-        print(f"💡 This helps bootstrap the OGC ecosystem and creates initial adoption.")
-        print(f"🔗 View on StellarExpert: https://stellar.expert/explorer/public/account/{issuer_keypair.public_key}")
+    envelope = build(Server(PUBLIC), rows, args.amount, args.recovery)
+    print("Unsigned mainnet XDR. Review all destinations privately and obtain two signatures.")
+    print(envelope.to_xdr())
+
 
 if __name__ == "__main__":
-    send_airdrop()
+    main()

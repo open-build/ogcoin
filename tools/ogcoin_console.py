@@ -358,7 +358,7 @@ HTML = """<!doctype html>
       <div class="panel span-4">
         <h2>Distribution Plan</h2>
         <div id="distributionPlan" class="muted small">Validate recipients to estimate airdrop totals and batch count.</div>
-        <pre id="distributionCommands">python tools/airdrop_distribution.py</pre>
+        <pre id="distributionCommands">python tools/airdrop_distribution.py --recipients PRIVATE_LIST --amount 1 --recovery RECOVERY_PUBLIC_KEY</pre>
       </div>
     </section>
 
@@ -1044,9 +1044,9 @@ def validate_recipients(payload: dict[str, Any]) -> dict[str, Any]:
     commands = [
         "python tools/ogcoin_console.py",
         "python tools/validate_and_fix_recipients.py",
-        "python tools/airdrop_dry_run.py",
+        "python tools/airdrop_dry_run.py --recipients PRIVATE_LIST --amount 1",
         "# Only after dry-run, signer review, and treasury approval:",
-        "python tools/airdrop_distribution.py",
+        "python tools/airdrop_distribution.py --recipients PRIVATE_LIST --amount 1 --recovery RECOVERY_PUBLIC_KEY",
     ]
 
     return {

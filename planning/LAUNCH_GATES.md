@@ -4,11 +4,11 @@ Do not start advertising, solicit trades, pay promoters or automate social posts
 
 ## Distribution change
 
-- Verify the master wallet can sign. Select two independent custodians with separate devices and verified recoverable backups. Compare public addresses out of band and prove control before adding them. Avoid common custody with issuer and treasury. Never send recovery phrases.
+- Verify the master wallet can sign. Use the existing treasury approval key GAPBRE2R7EQXWA5DXTI2DNPFFL24DXJ7UQ5AL453CV7M3E2V2B64E473 and a new distribution-only recovery key. Keep the three signers on independent devices with verified recoverable backups. Compare public addresses out of band and prove control before adding them. Keep all other signer roles separate. Never send recovery phrases.
 - On December 17 the testnet policy transaction 5e8e4c0e005151ade7031ce6c50124e6d56246e49211203efe9cbee47be9ff24 rejected individual payment attempts from each key. Every pair succeeded. Repeat with python3 tools/distribution_policy.py --rehearse using disposable test funds.
 - Run python3 tools/distribution_policy.py to inspect current authority and reserve. After confirming backups use --backed-up-public-keys APPROVAL_G_ADDRESS RECOVERY_G_ADDRESS. This produces a ten-minute unsigned envelope. Independently decode in a trusted wallet. Confirm mainnet, the distribution address, exactly two signer additions at weight one and one operation retaining master weight one and setting all thresholds to two. No payments. Stop on any discrepancy.
 - Current master signs and submits once. Check the ledger before any retry. Run the same command again for exact verification. Record the hash and signer policy in governance and the public log. Update Assistant’s reviewed baseline only after confirmation. Future distributions and key changes require two signatures. Loss of two keys can immobilize the wallet.
-- Reconcile the 500 OGC claimable balance and the 1 OGC offer against approvals. The historic supply file counts trustlines only. Do not treat that number as total supply. Review the 1.37 OGC above one billion across all categories before any supply claims.
+- Reconcile the 500 OGC claimable balance and the 1 OGC offer against approvals. The historic supply file counts trustlines only. Do not treat that number as total supply. The extra 1.37 OGC is reconciled in devdocs/OGC_ISSUANCE_RECONCILIATION.md. Verify the pending correction against the original account and ledger before updating the baseline.
 
 ## Before any outreach
 

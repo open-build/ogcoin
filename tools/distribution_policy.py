@@ -8,6 +8,8 @@ from stellar_sdk import Asset, Keypair, Network, Server, Signer, StrKey, Transac
 from stellar_sdk.exceptions import BadRequestError
 
 SOURCE = "GDD6IVZJVY3ZFWJ5T5BCZDURLF64ZTQJDDR5X5A7XEDJYTEC6ISDGWZB"
+APPROVAL = "GAPBRE2R7EQXWA5DXTI2DNPFFL24DXJ7UQ5AL453CV7M3E2V2B64E473"
+TREASURY_RECOVERY = "GBBFU6277F7XXRI3IF3J4FUE4YZTE5EO4KDNHAWAFSOGKXT6LJKQHVF5"
 PUBLIC = "https://horizon.stellar.org"
 TEST = "https://horizon-testnet.stellar.org"
 LIMITS = dict(low_threshold=2, med_threshold=2, high_threshold=2)
@@ -50,7 +52,20 @@ def rehearse():
             print("Pair accepted", result["hash"], flush=True)
 
 
+def validate_recovery(key):
+    import json
+    from pathlib import Path
+    log = Path(__file__).resolve().parents[1] / "data/transparency-log.json"
+    reserved = {a["address"] for a in json.loads(log.read_text())["accounts"]}
+    if not StrKey.is_valid_ed25519_public_key(key) or key in reserved | {SOURCE, APPROVAL, TREASURY_RECOVERY}:
+        raise ValueError("Use a new independent distribution recovery public key")
+
+
 def inspect(keys=None):
+    if keys:
+        if keys[0] != APPROVAL:
+            raise ValueError("Expected the existing treasury approval signer")
+        validate_recovery(keys[1])
     server = Server(PUBLIC)
     account = server.load_account(SOURCE)
     data = account.raw_data

@@ -79,9 +79,13 @@ python3 airdrop_handler.py demo
 python3 airdrop_handler.py report
 ```
 
-### Run Airdrop Distribution:
+### Prepare an unsigned distribution
+
+Public enrollment and sending remain on hold. Use one reviewed opt-in public address per line in a private file outside the website. Never use the old demo list. Group recipients by fixed amount (1–3 OGC), up to 25 per batch. The offline preview checks the list only. The build checks mainnet inventory, exact hybrid signer policy and recipient trustlines. Review the XDR privately, sign with two independent wallets and submit once. Reconcile the result before preparing another batch. Record only the reviewed public summary. Neither script reads a seed or submits anything.
+
 ```bash
-python3 airdrop_distribution.py
+python3 airdrop_dry_run.py --recipients PRIVATE_LIST --amount 1
+python3 airdrop_distribution.py --recipients PRIVATE_LIST --amount 1 --recovery RECOVERY_PUBLIC_KEY
 ```
 
 ### Check Account Trustlines:
@@ -97,14 +101,12 @@ python3 establish_trustlines.py
 - Automated submission processing
 - Recipient validation and management
 - Project funding candidate tracking
-- Working airdrop distribution (tested with 1 successful drop)
+- Replaced historical issuer-funded airdrops with distribution-only unsigned transactions.
 
-### 🎯 Next Steps:
-1. **Deploy** website with airdrop page
-2. **Share** airdrop link with developers
-3. **Process** incoming submissions
-4. **Review** projects for funding
-5. **Execute** larger airdrop distributions
+### Pending
+1. Confirm independent recovery and verify the 2-of-3 policy on-chain.
+2. Complete launch review before inviting participants.
+3. Verify each approved batch and reconcile inventory with the public log.
 
 ## 🌟 Impact
 

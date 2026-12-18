@@ -16,3 +16,7 @@ On January 14 the recipient [placed 500 into a claimable balance](https://stella
 999,989,999 + 9,501.37 + 1 + 500 = 1,000,000,001.37 OGC. The July trustline-only figure excludes 500 claimable OGC. This reconciliation describes outstanding units, not a hard cap or market float.
 
 For future rewards, retire direct issuer payments from the legacy airdrop process. Use existing inventory with independent approval and record each batch. No accounting correction requires moving funds.
+
+## Correction confirmed at ledger 66052535
+
+At 2026-12-18 00:33:35 UTC the original holder [returned 1.37 OGC to the issuer](https://horizon.stellar.org/transactions/31d377209504650e6734125d938595d03dce3e025011033f8eb73b82751e0137/operations). The holder retained 9,500 OGC. Distribution held 999,989,999 and liquidity held 1. Together these trustlines held 999,999,500 OGC. The existing 500 claimable OGC brought outstanding supply to exactly 1,000,000,000 OGC. This is a point-in-time total. The issuer can still issue more. Do not repeat the correction.

@@ -7,7 +7,7 @@ Do not start advertising, solicit trades, pay promoters or automate social posts
 - Active on Stellar at ledger 66052389, transaction 636f90b6fc23b5ab5f84c36873c9ac7223fc02b59a06554a4dab3f328229b580. The distribution master, treasury approval signer and grant key each have weight one. Low, medium and high thresholds are two. Never change the other wallets to mirror this configuration without separate review.
 - Verify with python3 tools/distribution_policy.py --backed-up-public-keys GAPBRE2R7EQXWA5DXTI2DNPFFL24DXJ7UQ5AL453CV7M3E2V2B64E473 GAY2LYDC2YSAQ4VBQTG64LFZZHUB52UP3ACBTWLBWBDFBNH3ZCIWYFQV. Expect verified status. Do not sign another setup transaction.
 - Use separate custody for each key. Test recovery after changes and compare each signed request with its approval record. Loss of any two keys can immobilize the wallet.
-- Reconcile the 500 OGC claimable balance and the 1 OGC offer against approvals. The historic supply file counts trustlines only. Do not treat that number as total supply. The extra 1.37 OGC is reconciled in devdocs/OGC_ISSUANCE_RECONCILIATION.md. Verify the pending correction against the original account and ledger before updating the baseline.
+- Reconcile the 500 OGC claimable balance and the 1 OGC offer against approvals. The historic supply file counts trustlines only. Do not treat that number as total supply. The extra 1.37 OGC is reconciled in devdocs/OGC_ISSUANCE_RECONCILIATION.md. The 1.37 OGC burn was verified in ledger 66052535. The resulting supply baseline is 1,000,000,000 OGC.
 
 ## Before any outreach
 

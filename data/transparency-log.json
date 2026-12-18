@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated_at": "2026-12-18T00:22:17Z",
+  "updated_at": "2026-12-18T00:34:52Z",
   "network": {
     "name": "Stellar Public Network",
     "passphrase": "Public Global Stellar Network ; September 2015"
@@ -469,9 +469,9 @@
       "id": "2026-12-17-correction",
       "date": "2026-12-17",
       "category": "governance",
-      "status": "pending_review",
+      "status": "approved",
       "title": "Return 1.37 OGC to the issuer",
-      "summary": "Proposed supply correction from the original recipient. No confirmed burn recorded. Target outstanding balance is one billion OGC.",
+      "summary": "The proposed 1.37 OGC return was approved and subsequently completed in ledger 66052535.",
       "account_role": "issuer_signer",
       "account": "GBZAC66WWHFU2FEOG5KECSEVR6EJO7BYK63UGB52SENDN4JEJTJEVK5L",
       "amount_ogc": "1.37",
@@ -531,6 +531,24 @@
       "transaction_hash": "636f90b6fc23b5ab5f84c36873c9ac7223fc02b59a06554a4dab3f328229b580",
       "links": [
         "https://stellar.expert/explorer/public/tx/636f90b6fc23b5ab5f84c36873c9ac7223fc02b59a06554a4dab3f328229b580"
+      ]
+    },
+    {
+      "id": "2026-12-18-supply-burn",
+      "date": "2026-12-18",
+      "category": "governance",
+      "status": "confirmed_on_chain",
+      "title": "1.37 OGC burned · supply reconciled",
+      "summary": "The original recipient returned 1.37 OGC directly to the issuer. Outstanding supply after the burn was 999,999,500 OGC on trustlines plus 500 claimable OGC, totaling 1,000,000,000 OGC.",
+      "account_role": "issuer_signer",
+      "account": "GBZAC66WWHFU2FEOG5KECSEVR6EJO7BYK63UGB52SENDN4JEJTJEVK5L",
+      "amount_ogc": "1.37",
+      "counter_asset": null,
+      "transaction_hash": "31d377209504650e6734125d938595d03dce3e025011033f8eb73b82751e0137",
+      "ledger": 66052535,
+      "links": [
+        "https://stellar.expert/explorer/public/tx/31d377209504650e6734125d938595d03dce3e025011033f8eb73b82751e0137",
+        "https://horizon.stellar.org/transactions/31d377209504650e6734125d938595d03dce3e025011033f8eb73b82751e0137/operations"
       ]
     }
   ],

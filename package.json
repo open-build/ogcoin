@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/impact-checkout.js --bundle --format=iife --target=es2020 --outfile=js/impact-checkout.js",
+    "build": "esbuild src/impact-checkout.js --bundle --format=iife --target=es2020 --outfile=js/impact-checkout.js && npm run build:merchant",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm run test && npm run build"
+    "check": "npm run test && npm run build",
+    "build:merchant": "esbuild src/merchant-kit.js --bundle --minify --target=es2020 --outfile=js/merchant-kit.js --banner:js=\"/*! QR Code Generator (c) 2009 Kazuhiko Arase, MIT. See js/qr-license.txt */\""
   },
   "dependencies": {
     "@stellar/freighter-api": "6.0.1",
     "@stellar/stellar-sdk": "16.0.1",
-    "lucide": "1.21.0"
+    "lucide": "1.21.0",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "esbuild": "0.28.1"

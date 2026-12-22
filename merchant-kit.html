@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGC Merchant Kit | OGCoin</title>
+<meta name="description" content="Create a button or printable QR code for an OGC-enabled CollabHub listing. No wallet connection required.">
+<link rel="canonical" href="https://www.opengreencoin.com/merchant-kit.html">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/ecosystem.css">
+<script defer src="js/merchant-kit.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html"><img src="assets/logo.png" width="40" height="40" alt="">OGCoin</a>
+<div class="actions"><a href="ecosystem.html">Ecosystem</a><a aria-current="page" href="merchant-kit.html">Merchant Kit</a><a href="transparency.html">Transparency</a></div></nav></header>
+<div class="hero"><div class="wrap"><div class="eyebrow">Open Build &nbsp; / &nbsp; Stellar pilot</div>
+<h1>OGC Merchant Kit</h1><p>Create a button or printable QR code for an OGC-enabled CollabHub listing. No wallet connection required.</p></div></div>
+<main class="wrap">
+<div class="grid">
+<section class="panel">
+<small>01 / Link your listing</small>
+<h2>Create a checkout button</h2>
+<p>Use a CollabHub marketplace listing already enabled for OGC. Publisher is the example. Generating a link does not enable a listing or verify a merchant.</p>
+<label>Listing URL<input id="listing" type="url" autocomplete="off" maxlength="200" value="https://collab.buildly.io/marketplace/app/publisher/"></label>
+<label>Button text<select id="label"><option>Review OGC checkout</option><option>View on CollabHub</option><option>Pay with OGC</option></select></label>
+<div class="error" id="invalid" role="alert"></div>
+<p class="note">Use the listing page, never a payment request or receipt. Each buyer needs a fresh order. Only the listing address is encoded in the QR code.</p>
+<button id="reset">Restore Publisher example</button>
+</section>
+<section class="panel"><small>02 / Preview and export</small><h2>Button and QR code</h2>
+<div id="exports" hidden>
+<div id="preview"><div id="qr"></div><a id="sample" target="_blank" rel="noopener noreferrer"></a><span class="note" id="destination"></span></div>
+<label>HTML for your website<textarea id="snippet" rows="4" readonly></textarea></label>
+<div class="actions"><button class="primary" id="copy">Copy HTML</button><button id="link">Copy link</button><a id="download" class="btn" download="ogc-listing.svg">Save QR</a></div>
+<div class="note" role="status" id="message"></div></div>
+<noscript>Enable JavaScript for the button generator and calculator.</noscript>
+</section>
+</div>
+<div class="grid space">
+<section class="panel"><small>Payment rules</small><h2>Estimate the split</h2>
+<p>For official OGC marketplace orders, the buyer’s total includes the treasury contribution.</p>
+<label>Buyer total in OGC<input id="amount" inputmode="decimal" maxlength="20" value="10"></label>
+<div id="priceError" class="error" role="alert"></div>
+<div id="totals" aria-live="polite" hidden>
+<div class="row">Merchant · 95% <strong id="seller" class="money"></strong></div>
+<div class="row">Impact Treasury · 5% <strong id="impact" class="money"></strong></div></div>
+<p class="note">Estimate only. This does not change your listing price or QR code. Pilot range 0.000002–100 OGC. The treasury share rounds to the nearest 0.0000001 OGC.</p><a href="impact-policy.html">Read the payment rules →</a></section>
+<section class="panel"><small>Before accepting payments</small><h2>Merchant checklist</h2>
+<ol><li>Agree on an OGC price, delivery terms and refund process. Confirm your wallet can receive the correct <a href="trustline.html">OGC asset</a>.</li><li>Get your CollabHub listing approved for the pilot. Rehearse an order and a two-part refund before publishing your button.</li><li>Wait for CollabHub to verify both payments for the same order. A scan, screenshot or transaction ID alone is insufficient.</li><li>Deliver once. Keep the receipt and reconcile both refund amounts if a return is needed.</li></ol>
+<a href="mailto:team@open.build?subject=OGC%20merchant%20pilot">Request pilot access →</a>
+<p class="note">Include your public listing and what you sell. Never share a wallet secret or recovery phrase.</p></section></div>
+</main>
+<footer><div class="wrap"><strong>OGCoin · Open Build</strong><div class="actions"><a href="trustline.html">Wallet setup</a><a href="impact-policy.html">Impact policy</a><a href="roadmap.html">Roadmap</a></div></div></footer>
+</body></html>

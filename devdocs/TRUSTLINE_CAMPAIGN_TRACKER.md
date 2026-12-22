@@ -22,7 +22,7 @@ Purpose: run the first opt-in tester campaign without collecting secrets or maki
 Do not commit tester contact details, private notes, or unpublished public addresses. Use a gitignored local file:
 
 ```bash
-cd /Users/greglind/Projects/open-build/ogcoin
+cd /Users/greglind/Projects/Buildly/open-build/ogcoin
 mkdir -p .ogcoin-campaigns
 cp devdocs/TRUSTLINE_CAMPAIGN_TRACKER_TEMPLATE.csv .ogcoin-campaigns/trustline_campaign_2026-07.csv
 ```

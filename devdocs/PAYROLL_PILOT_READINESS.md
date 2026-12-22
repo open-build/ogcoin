@@ -55,7 +55,7 @@ Each recipient needs:
 Keep payroll and worker data out of the public repo. Use a gitignored local file:
 
 ```bash
-cd /Users/greglind/Projects/open-build/ogcoin
+cd /Users/greglind/Projects/Buildly/open-build/ogcoin
 mkdir -p .ogcoin-payroll
 cp devdocs/PAYROLL_PILOT_RECIPIENT_TEMPLATE.csv .ogcoin-payroll/payroll_pilot_2026-07.csv
 ```
